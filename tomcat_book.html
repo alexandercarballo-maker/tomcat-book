@@ -1656,89 +1656,135 @@
       if (!ctx) return;
 
       const isArdsley = bookState.activeTeam === 'ardsley_jv';
+      const cx = 256;
+      const cy = 248;
+      const r = 156;
 
-      // Dark slate rounded background
-      const bg = ctx.createLinearGradient(0, 0, 512, 512);
-      bg.addColorStop(0, '#0f172a');
-      bg.addColorStop(1, '#020617');
+      // 1. Rich App Background
+      const bg = ctx.createRadialGradient(cx, cy, 40, cx, cy, 355);
+      if (isArdsley) {
+        bg.addColorStop(0, '#0047bb');
+        bg.addColorStop(0.68, '#0a1f4d');
+        bg.addColorStop(1, '#040b1c');
+      } else {
+        bg.addColorStop(0, '#1e3a8a');
+        bg.addColorStop(0.68, '#0f172a');
+        bg.addColorStop(1, '#020617');
+      }
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 512, 512);
 
-      const cx = 256;
-      const cy = 256;
-      const r = 216;
-
+      // 2. Crisp Rounded Outer Frame
+      const borderGrad = ctx.createLinearGradient(0, 0, 512, 512);
       if (isArdsley) {
-        // Ardsley Panthers Yellow & Royal Blue Crest
-        ctx.fillStyle = '#fef000';
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#0047bb';
-        ctx.lineWidth = 14;
-        ctx.stroke();
-
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 134, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.fillStyle = '#0047bb';
-        ctx.font = '900 54px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('ARDSLEY', cx, 108);
-        ctx.font = '900 44px Inter, sans-serif';
-        ctx.fillText('PANTHERS', cx, 434);
-
-        // Bold Royal Blue Panther Silhouette + "JV"
-        ctx.fillStyle = '#0047bb';
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + 6, 106, 68, -0.08, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#fef000';
-        ctx.font = '900 72px Inter, sans-serif';
-        ctx.fillText('JV BOOK', cx, cy + 30);
+        borderGrad.addColorStop(0, '#fef000');
+        borderGrad.addColorStop(0.5, '#eab308');
+        borderGrad.addColorStop(1, '#fef000');
       } else {
-        // Dobbs Ferry Rockfish Royal Blue, Black & White Crest
-        ctx.fillStyle = '#1e3a8a';
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 10;
-        ctx.stroke();
-
-        // Black basketball center
-        ctx.fillStyle = '#090d16';
-        ctx.beginPath();
-        ctx.arc(cx, cy, 136, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 8;
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 40px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('DOBBS FERRY', cx, 102);
-        ctx.fillText('BASKETBALL', cx, 434);
-
-        // ROCKFISH Banner
-        ctx.fillStyle = '#090d16';
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 8;
-        ctx.beginPath();
-        ctx.roundRect(34, 198, 444, 116, 18);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 74px Inter, sans-serif';
-        ctx.fillText('ROCKFISH', cx, 282);
+        borderGrad.addColorStop(0, '#93c5fd');
+        borderGrad.addColorStop(0.5, '#3b82f6');
+        borderGrad.addColorStop(1, '#93c5fd');
       }
+      ctx.strokeStyle = borderGrad;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.roundRect(10, 10, 492, 492, 86);
+      ctx.stroke();
+
+      // 3. Shaded 3D Basketball (Matching TomCat Hoops Style)
+      const ballGrad = ctx.createRadialGradient(cx - 34, cy - 38, 22, cx, cy, r);
+      if (isArdsley) {
+        ballGrad.addColorStop(0, '#fb923c');
+        ballGrad.addColorStop(0.62, '#ea580c');
+        ballGrad.addColorStop(1, '#7c2d12');
+      } else {
+        ballGrad.addColorStop(0, '#334155');
+        ballGrad.addColorStop(0.62, '#0f172a');
+        ballGrad.addColorStop(1, '#020617');
+      }
+      ctx.fillStyle = ballGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer rim ring around basketball
+      ctx.strokeStyle = isArdsley ? '#fef000' : '#ffffff';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      // Clip to basketball and draw matching seams + 3D shading
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      const topHighlight = ctx.createRadialGradient(cx, cy - r * 0.72, r * 0.05, cx, cy - r * 0.4, r * 0.85);
+      topHighlight.addColorStop(0, 'rgba(255, 255, 255, 0.32)');
+      topHighlight.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = topHighlight;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+      ctx.strokeStyle = isArdsley ? '#090d16' : 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 7.5;
+      ctx.lineCap = 'round';
+
+      // Upper horizontal arch seam
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - r * 0.92, r * 1.15, r * 0.54, 0, 0.12 * Math.PI, 0.88 * Math.PI);
+      ctx.stroke();
+
+      // Vertical center rib
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r);
+      ctx.lineTo(cx, cy + r);
+      ctx.stroke();
+
+      // Left & right curved panel seams
+      ctx.beginPath();
+      ctx.ellipse(cx - r * 0.94, cy + r * 0.12, r * 0.64, r * 0.92, -0.08, -Math.PI * 0.48, Math.PI * 0.45);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(cx + r * 0.94, cy + r * 0.12, r * 0.64, r * 0.92, 0.08, Math.PI * 0.55, Math.PI * 1.48);
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. Bold White "T" Matching TomCat Hoops
+      ctx.save();
+      ctx.translate(0, -10);
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(148, 134, 216, 62);
+      ctx.fillRect(220, 134, 72, 232);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(156, 142, 200, 46);
+      ctx.fillRect(228, 142, 56, 216);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(156, 142, 200, 43);
+      ctx.fillRect(228, 142, 56, 213);
+      ctx.restore();
+
+      // 5. Sleek Scorebook Pill Banner at Bottom ("BOOK")
+      ctx.save();
+      const pillW = 236;
+      const pillH = 54;
+      const pillX = cx - pillW / 2;
+      const pillY = 408;
+
+      ctx.fillStyle = isArdsley ? '#fef000' : '#ffffff';
+      ctx.strokeStyle = '#090d16';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(pillX, pillY, pillW, pillH, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isArdsley ? '#0047bb' : '#0f172a';
+      ctx.font = '900 34px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BOOK', cx, pillY + 39);
+      ctx.restore();
 
       const url = canvas.toDataURL('image/png');
       document.getElementById('book-touch-icon').href = url;
