@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TomCat Book" />
+  <link id="book-touch-icon" rel="apple-touch-icon" href="" />
+  <link id="book-favicon" rel="icon" type="image/png" href="" />
+  <title>TomCat Book — Ardsley JV &amp; Rockfish</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 pb-24 lg:pb-12">
+
+  <!-- Sticky Top App Bar -->
+  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-6 py-2.5">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+          <svg class="w-5 h-5 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 9h-2.95a15.65 15.65 0 0 0-1.38-5.01A8.03 8.03 0 0 1 18.93 11zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.07 16zm2.95-8H5.07a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">TomCat Book</h1>
+        </div>
+      </div>
+
+      <!-- Top Navigation Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="nav-live-btn" onclick="switchMainTab('live')" class="px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span>Scorebook</span>
+        </button>
+
+        <button id="nav-boxscore-btn" onclick="switchMainTab('boxscore')" class="px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span class="hidden sm:inline">Box Score</span>
+        </button>
+
+        <button id="nav-roster-btn" onclick="switchMainTab('roster')" class="px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="hidden sm:inline">Roster</span>
+        </button>
+
+        <button id="nav-games-btn" onclick="switchMainTab('games')" class="px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span class="hidden sm:inline">Games</span>
+        </button>
+
+        <button onclick="openSettingsModal()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition" title="Google Sheets Sync & Settings">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 space-y-3.5">
+
+    <!-- TEAM SWITCHER BAR (Ardsley JV vs Rockfish) -->
+    <section class="grid grid-cols-2 gap-2 bg-slate-900 border border-slate-800 rounded-2xl p-1.5">
+      <button id="team-tab-ardsley_jv" onclick="selectTeam('ardsley_jv')" class="py-2 px-3 rounded-xl flex items-center justify-between gap-2 transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="team-logo-ardsley_jv" class="w-10 h-10 rounded-full shrink-0 shadow-md"></div>
+          <div class="text-left min-w-0">
+            <div class="text-sm sm:text-base font-black tracking-tight truncate">Ardsley JV</div>
+            <div class="text-[10px] font-semibold opacity-80 truncate">Panthers • School Season</div>
+          </div>
+        </div>
+        <span id="team-record-ardsley_jv" class="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-lg bg-black/25 shrink-0">0-0</span>
+      </button>
+
+      <button id="team-tab-rockfish" onclick="selectTeam('rockfish')" class="py-2 px-3 rounded-xl flex items-center justify-between gap-2 transition">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="team-logo-rockfish" class="w-10 h-10 rounded-full shrink-0 shadow-md"></div>
+          <div class="text-left min-w-0">
+            <div class="text-sm sm:text-base font-black tracking-tight truncate">Rockfish</div>
+            <div class="text-[10px] font-semibold opacity-80 truncate">Dobbs Ferry Basketball</div>
+          </div>
+        </div>
+        <span id="team-record-rockfish" class="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-lg bg-black/25 shrink-0">0-0</span>
+      </button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: LIVE SCOREBOOK VIEW ("THE BOOK")                             -->
+    <!-- =================================================================== -->
+    <div id="tab-live" class="space-y-3.5">
+
+      <!-- GAME HEADER & SCOREBOARD -->
+      <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-xl space-y-3">
+        <!-- Game Meta Row (Opponent, Date, Rule Set, New Game) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+          <div class="flex items-center gap-2 flex-1 min-w-[180px]">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 shrink-0">vs.</span>
+            <input type="text" id="game-opponent-input" oninput="updateGameMeta('opponent', this.value)" placeholder="Opponent Name (e.g. Irvington JV)" class="bg-slate-950/90 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-bold text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 flex-1 min-w-0" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button onclick="toggleFoulRuleMode()" id="foul-rule-btn" class="px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[11px] font-extrabold text-amber-300 transition" title="Switch between High School (5 fouls/quarter -> 2-shot bonus) and Travel/AAU (7/10 fouls/half)">
+              Rules: HS (5/Qtr)
+            </button>
+            <input type="date" id="game-date-input" onchange="updateGameMeta('date', this.value)" class="bg-slate-950/90 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-slate-200 focus:outline-none focus:border-amber-500" />
+            <button onclick="createNewGameForActiveTeam()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold transition" title="Start a fresh game">
+              + New Game
+            </button>
+          </div>
+        </div>
+
+        <!-- LIVE SCOREBOARD GRID -->
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <!-- OUR TEAM SCORE & FOULS -->
+          <div class="col-span-5 bg-slate-950/80 border border-slate-800 rounded-2xl p-2.5 sm:p-3 text-center space-y-1">
+            <div class="flex items-center justify-center gap-1.5">
+              <span id="sb-our-logo" class="w-6 h-6 rounded-full shrink-0 inline-flex items-center justify-center"></span>
+              <div id="sb-our-name" class="text-xs sm:text-sm font-black uppercase tracking-wide text-yellow-300 truncate">Ardsley JV</div>
+            </div>
+            <div id="sb-our-score" class="text-4xl sm:text-5xl font-black font-mono text-white leading-none py-0.5">0</div>
+            <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[11px]">
+              <span id="sb-our-fouls-badge" class="font-mono font-extrabold px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">Fouls: 0</span>
+              <button onclick="useTimeout('us')" id="sb-our-to-btn" class="font-mono font-bold px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sky-300" title="Tap to use a Timeout">TO: 5</button>
+            </div>
+          </div>
+
+          <!-- PERIOD / POSSESSION ARROW & UNDO -->
+          <div class="col-span-2 flex flex-col items-center justify-center gap-1.5">
+            <button onclick="togglePossession()" id="possession-btn" class="w-full py-1 px-1 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 font-mono text-[10px] sm:text-[11px] font-black text-amber-400 tracking-tight transition" title="Tap to flip Alternating Possession Arrow">
+              ◄ POSS
+            </button>
+            <select id="period-select" onchange="setPeriod(this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-xl py-1.5 px-1 text-center font-mono text-xs sm:text-sm font-black text-white focus:outline-none">
+              <option value="Q1">Q1</option>
+              <option value="Q2">Q2</option>
+              <option value="Q3">Q3</option>
+              <option value="Q4">Q4</option>
+              <option value="OT">OT</option>
+            </select>
+            <button onclick="undoLastEvent()" id="undo-btn" class="w-full py-1 px-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-extrabold flex items-center justify-center gap-1 transition" title="Undo last logged play">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+              Undo
+            </button>
+          </div>
+
+          <!-- OPPONENT SCORE & QUICK CONTROLS -->
+          <div class="col-span-5 bg-slate-950/80 border border-slate-800 rounded-2xl p-2.5 sm:p-3 text-center space-y-1">
+            <div id="sb-opp-name" class="text-xs sm:text-sm font-black uppercase tracking-wide text-slate-300 truncate">Opponent</div>
+            <div id="sb-opp-score" class="text-4xl sm:text-5xl font-black font-mono text-slate-100 leading-none py-0.5">0</div>
+            <div class="flex flex-wrap items-center justify-center gap-1 pt-1">
+              <input type="text" id="opp-jersey-input" maxlength="3" placeholder="#" class="w-7 py-0.5 px-1 rounded bg-slate-900 border border-slate-700 text-center font-mono text-[10px] font-bold text-amber-300 placeholder-slate-500 focus:outline-none" title="Optional Opponent Jersey #" />
+              <button onclick="addOpponentPoints(1)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] font-extrabold text-slate-200">+1</button>
+              <button onclick="addOpponentPoints(2)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] font-extrabold text-emerald-300">+2</button>
+              <button onclick="addOpponentPoints(3)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] font-extrabold text-amber-300">+3</button>
+              <button onclick="addOpponentFoul()" id="sb-opp-fouls-btn" class="px-1.5 py-0.5 rounded bg-rose-950/70 hover:bg-rose-900 border border-rose-800/60 font-mono text-[10px] font-extrabold text-rose-300" title="Tap to add Opponent Foul">F:0</button>
+              <button onclick="useTimeout('opp')" id="sb-opp-to-btn" class="px-1.5 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-[10px] font-bold text-sky-300" title="Tap to use Opponent Timeout">TO:5</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quarter-by-Quarter Line Score & Running Score Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 pt-1">
+          <!-- Quarter Breakdown Table -->
+          <div class="md:col-span-5 bg-slate-950/70 border border-slate-800/90 rounded-xl px-2.5 py-1.5 overflow-x-auto">
+            <table class="w-full text-[11px] font-mono text-center">
+              <thead>
+                <tr class="text-slate-500 border-b border-slate-800/80">
+                  <th class="text-left font-bold py-0.5">TEAM</th>
+                  <th>Q1</th>
+                  <th>Q2</th>
+                  <th>Q3</th>
+                  <th>Q4</th>
+                  <th>OT</th>
+                  <th class="text-white font-extrabold">TOT</th>
+                </tr>
+              </thead>
+              <tbody id="quarter-linescore-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Official Paper-Book Running Score Strip -->
+          <div class="md:col-span-7 bg-slate-950/70 border border-slate-800/90 rounded-xl px-2.5 py-1.5 flex flex-col justify-center">
+            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <span>Running Score ("The Book")</span>
+              <span id="last-play-feed" class="text-amber-400 font-mono normal-case truncate max-w-[60%]">Ready for tip-off</span>
+            </div>
+            <div id="running-score-strip" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 font-mono text-[11px]"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO-COLUMN LIVE ENTRY WORKSPACE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+
+        <!-- LEFT: ROSTER SELECTOR (Tap Player # / Name) -->
+        <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">1. Tap Active Player</span>
+                <span id="starters-count-pill" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">★ 0/5 Starters</span>
+              </div>
+              <h2 class="text-sm font-extrabold text-white">Game Roster</h2>
+            </div>
+            <button onclick="switchMainTab('roster')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+              Edit Roster
+            </button>
+          </div>
+
+          <div id="live-player-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
+        </section>
+
+        <!-- RIGHT: SELECTED PLAYER STAT PAD + PLAY-BY-PLAY LOG -->
+        <div class="lg:col-span-7 space-y-3.5">
+
+          <!-- SELECTED PLAYER ACTION PAD -->
+          <section id="player-action-pad" class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-4 space-y-3 shadow-lg">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div id="pad-player-jersey" class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 font-mono font-black text-lg flex items-center justify-center shrink-0">#0</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h3 id="pad-player-name" class="text-base sm:text-lg font-black text-white truncate">Select a Player</h3>
+                    <button onclick="toggleSelectedPlayerStarter()" id="pad-starter-btn" class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition" title="Toggle Starting 5 status for this game">
+                      ☆ Starter
+                    </button>
+                    <span id="pad-foul-warning" class="hidden text-[10px] font-black uppercase px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">4 Fouls</span>
+                  </div>
+                  <div id="pad-player-line" class="text-xs font-mono text-slate-300 mt-0.5">0 PTS • 0 REB • 0 AST • 0 PF</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div id="pad-player-pts" class="text-2xl sm:text-3xl font-black font-mono text-emerald-400 leading-none">0</div>
+                <div class="text-[10px] font-bold uppercase text-slate-400 mt-0.5">PTS</div>
+              </div>
+            </div>
+
+            <!-- SHOOTING BUTTONS (2PT, 3PT, FT) -->
+            <div class="space-y-1.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">2. Scoring &amp; Shooting</div>
+              <div class="grid grid-cols-3 gap-2">
+                <!-- 2PT -->
+                <div class="space-y-1.5">
+                  <button onclick="recordPlayerEvent('2PM')" class="w-full py-3 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-md">
+                    +2PT Make
+                  </button>
+                  <button onclick="recordPlayerEvent('2PA')" class="w-full py-2 px-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-800/50 text-rose-300 font-bold text-xs">
+                    2PT Miss
+                  </button>
+                </div>
+
+                <!-- 3PT -->
+                <div class="space-y-1.5">
+                  <button onclick="recordPlayerEvent('3PM')" class="w-full py-3 px-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-md">
+                    +3PT Make
+                  </button>
+                  <button onclick="recordPlayerEvent('3PA')" class="w-full py-2 px-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-800/50 text-rose-300 font-bold text-xs">
+                    3PT Miss
+                  </button>
+                </div>
+
+                <!-- FT -->
+                <div class="space-y-1.5">
+                  <button onclick="recordPlayerEvent('FTM')" class="w-full py-3 px-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs sm:text-sm shadow-md">
+                    +1 FT Make
+                  </button>
+                  <button onclick="recordPlayerEvent('FTA')" class="w-full py-2 px-2 rounded-xl bg-rose-950/80 hover:bg-rose-900 border border-rose-800/50 text-rose-300 font-bold text-xs">
+                    FT Miss
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- HUSTLE, REBOUNDS & FOULS -->
+            <div class="space-y-1.5 pt-1">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">3. Rebounds, Playmaking &amp; Fouls</div>
+              <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+                <button onclick="recordPlayerEvent('OREB')" class="py-2.5 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-extrabold text-xs">
+                  +OREB
+                </button>
+                <button onclick="recordPlayerEvent('DREB')" class="py-2.5 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-extrabold text-xs">
+                  +DREB
+                </button>
+                <button onclick="recordPlayerEvent('AST')" class="py-2.5 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 font-extrabold text-xs">
+                  +AST
+                </button>
+                <button onclick="recordPlayerEvent('STL')" class="py-2.5 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-extrabold text-xs">
+                  +STL
+                </button>
+                <button onclick="recordPlayerEvent('BLK')" class="py-2.5 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-purple-300 font-extrabold text-xs">
+                  +BLK
+                </button>
+                <button onclick="recordPlayerEvent('TO')" class="py-2.5 px-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-extrabold text-xs">
+                  +TO
+                </button>
+                <button onclick="recordPlayerEvent('PF')" class="py-2.5 px-1.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 border border-rose-500/50 text-rose-200 font-black text-xs">
+                  +FOUL
+                </button>
+                <button onclick="recordPlayerEvent('TECH')" class="py-2.5 px-1.5 rounded-xl bg-red-900/50 hover:bg-red-800/60 border border-red-500/60 text-red-200 font-black text-xs" title="Technical Foul (Counts toward personal & team fouls)">
+                  +TECH
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- LIVE PLAY-BY-PLAY LOG -->
+          <section class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Official Play-by-Play Log</span>
+              <div class="flex items-center gap-2">
+                <button onclick="copyBoxScoreText()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400">Copy Box Score</button>
+                <button onclick="syncGameToGoogleSheets()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">Push to Sheets</button>
+              </div>
+            </div>
+            <div id="play-by-play-list" class="max-h-48 overflow-y-auto space-y-1 pr-1 text-xs"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: OFFICIAL BOX SCORE & SEASON TOTALS                           -->
+    <!-- =================================================================== -->
+    <div id="tab-boxscore" class="hidden space-y-4">
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="boxscore-heading" class="text-base font-extrabold text-white">Official Box Score</h2>
+            <p id="boxscore-subheading" class="text-xs text-slate-400">Full player line scores &amp; shooting splits</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="bs-mode-game" onclick="setBoxScoreScope('game')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">This Game</button>
+            <button id="bs-mode-season" onclick="setBoxScoreScope('season')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Season Totals</button>
+            <button onclick="exportGameCSV()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-xs font-mono text-right whitespace-nowrap">
+            <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="text-left py-2.5 px-3 font-sans font-extrabold"># PLAYER</th>
+                <th class="py-2.5 px-2 text-white font-extrabold">PTS</th>
+                <th class="py-2.5 px-2">FG</th>
+                <th class="py-2.5 px-2">3PT</th>
+                <th class="py-2.5 px-2">FT</th>
+                <th class="py-2.5 px-2">REB</th>
+                <th class="py-2.5 px-2">OREB</th>
+                <th class="py-2.5 px-2">DREB</th>
+                <th class="py-2.5 px-2">AST</th>
+                <th class="py-2.5 px-2">STL</th>
+                <th class="py-2.5 px-2">BLK</th>
+                <th class="py-2.5 px-2">TO</th>
+                <th class="py-2.5 px-2 text-rose-300">PF (T)</th>
+                <th class="py-2.5 px-3 text-amber-300">BY QTR (PTS / PF)</th>
+              </tr>
+            </thead>
+            <tbody id="boxscore-tbody" class="divide-y divide-slate-800/70 bg-slate-900/50"></tbody>
+            <tfoot id="boxscore-tfoot" class="bg-slate-950 font-extrabold text-white border-t-2 border-slate-700"></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ROSTER MANAGER (Ardsley JV & Rockfish)                       -->
+    <!-- =================================================================== -->
+    <div id="tab-roster" class="hidden space-y-4">
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="roster-manager-title" class="text-base font-extrabold text-white">Ardsley JV Roster</h2>
+            <p class="text-xs text-slate-400">Edit jersey numbers and player names anytime — saved automatically for all games</p>
+          </div>
+          <button onclick="switchMainTab('live')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
+            Back to Scorebook
+          </button>
+        </div>
+
+        <!-- Add Player Form -->
+        <form onsubmit="handleAddPlayer(event)" class="grid grid-cols-12 gap-2 bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+          <div class="col-span-3 sm:col-span-2">
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Jersey #</label>
+            <input type="text" id="new-player-number" placeholder="12" maxlength="3" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-mono font-bold text-white focus:outline-none focus:border-amber-500" />
+          </div>
+          <div class="col-span-6 sm:col-span-7">
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Player Name</label>
+            <input type="text" id="new-player-name" placeholder="Player Full Name" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
+          </div>
+          <div class="col-span-3 flex items-end">
+            <button type="submit" class="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">
+              + Add
+            </button>
+          </div>
+        </form>
+
+        <div id="roster-editor-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: SAVED GAMES LIST                                             -->
+    <!-- =================================================================== -->
+    <div id="tab-games" class="hidden space-y-4">
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="games-list-title" class="text-base font-extrabold text-white">Saved Games</h2>
+            <p class="text-xs text-slate-400">Tap any game to open its scorebook &amp; box score</p>
+          </div>
+          <button onclick="createNewGameForActiveTeam()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+            + New Game
+          </button>
+        </div>
+        <div id="games-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-msg">Saved</span>
+    </div>
+  </div>
+
+  <!-- Settings & Google Sheets Sync Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Scorebook Settings &amp; Google Sheets Sync</h3>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-400 leading-relaxed">
+        You can reuse the <strong>exact same Google Apps Script Web App URL</strong> from your training tracker (or a separate Sheet) to push completed game box scores into a <code>Game Book</code> tab.
+      </p>
+
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Google Apps Script Web App URL</label>
+        <input type="url" id="book-sheets-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-amber-400">Apps Script Handler for "Game Book" Tab</span>
+          <button onclick="copyBookAppsScript()" class="text-[11px] font-bold px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">Copy Script</button>
+        </div>
+        <pre id="book-script-snippet" class="text-[10px] font-mono text-slate-400 overflow-x-auto max-h-32 leading-normal select-all">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+  if (data.type === "game_book") {
+    var sheet = ss.getSheetByName("Game Book") || ss.insertSheet("Game Book");
+    var headers = ["Timestamp","Team","Date","Opponent","Final Score","Jersey","Player","PTS","FGM","FGA","3PM","3PA","FTM","FTA","REB","OREB","DREB","AST","STL","BLK","TO","PF"];
+    if (sheet.getLastRow() === 0) sheet.appendRow(headers);
+    (data.rows || []).forEach(function(r) {
+      sheet.appendRow([r.timestamp, r.team, r.date, r.opponent, r.finalScore, r.jersey, r.player, r.pts, r.fgm, r.fga, r.tpm, r.tpa, r.ftm, r.fta, r.reb, r.oreb, r.dreb, r.ast, r.stl, r.blk, r.to, r.pf]);
+    });
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancel</button>
+        <button onclick="saveBookSettings()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TEAMS, DEFAULT ROSTERS & STORAGE KEYS
+    // =========================================================================
+    const BOOK_STORAGE_KEY = 'tomcat_scorebook_state_v1';
+    const BOOK_SETTINGS_KEY = 'tomcat_scorebook_settings_v1';
+
+    const TEAM_CONFIG = {
+      ardsley_jv: {
+        id: 'ardsley_jv',
+        name: 'Ardsley JV',
+        subtitle: 'Panthers • School Season',
+        accentBg: 'from-blue-600 to-blue-800',
+        pillClass: 'bg-yellow-400/20 text-yellow-300 border-yellow-400/40',
+        activeTabClass: 'bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 text-yellow-300 border border-yellow-400/50 shadow-lg shadow-blue-900/40',
+        defaultRoster: [
+          { id: 'ard_1', number: '3', name: 'Thomas' },
+          { id: 'ard_2', number: '1', name: 'Player #1' },
+          { id: 'ard_3', number: '4', name: 'Player #4' },
+          { id: 'ard_4', number: '5', name: 'Player #5' },
+          { id: 'ard_5', number: '10', name: 'Player #10' },
+          { id: 'ard_6', number: '11', name: 'Player #11' },
+          { id: 'ard_7', number: '12', name: 'Player #12' },
+          { id: 'ard_8', number: '14', name: 'Player #14' },
+          { id: 'ard_9', number: '20', name: 'Player #20' },
+          { id: 'ard_10', number: '22', name: 'Player #22' },
+          { id: 'ard_11', number: '23', name: 'Player #23' },
+          { id: 'ard_12', number: '32', name: 'Player #32' }
+        ]
+      },
+      rockfish: {
+        id: 'rockfish',
+        name: 'Rockfish',
+        subtitle: 'Dobbs Ferry Basketball',
+        accentBg: 'from-[#1e3a8a] to-[#0f172a]',
+        pillClass: 'bg-blue-500/20 text-blue-200 border-blue-400/40',
+        activeTabClass: 'bg-gradient-to-br from-[#1d4ed8] via-[#1e3a8a] to-[#0f172a] text-white border border-blue-300/40 shadow-lg shadow-blue-950/50',
+        defaultRoster: [
+          { id: 'rf_1', number: '3', name: 'Thomas' },
+          { id: 'rf_2', number: '2', name: 'Player #2' },
+          { id: 'rf_3', number: '4', name: 'Player #4' },
+          { id: 'rf_4', number: '7', name: 'Player #7' },
+          { id: 'rf_5', number: '11', name: 'Player #11' },
+          { id: 'rf_6', number: '13', name: 'Player #13' },
+          { id: 'rf_7', number: '15', name: 'Player #15' },
+          { id: 'rf_8', number: '21', name: 'Player #21' },
+          { id: 'rf_9', number: '24', name: 'Player #24' },
+          { id: 'rf_10', number: '30', name: 'Player #30' }
+        ]
+      }
+    };
+
+    let bookState = loadBookState();
+    let bookSettings = loadBookSettings();
+    let activeMainTab = 'live'; // 'live' | 'boxscore' | 'roster' | 'games'
+    let boxScoreScope = 'game'; // 'game' | 'season'
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function createEmptyGame(teamId) {
+      return {
+        id: 'game_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        teamId,
+        date: getTodayISO(),
+        opponent: '',
+        period: 'Q1',
+        foulRuleMode: teamId === 'ardsley_jv' ? 'hs_qtr' : 'travel_half', // 'hs_qtr' (5/qtr -> 2-shot) | 'travel_half' (7/10 half)
+        possession: 'us', // 'us' | 'opp'
+        starters: [], // up to 5 playerIds
+        ourTimeouts: 5,
+        oppTimeouts: 5,
+        oppScore: 0,
+        oppFoulsByPeriod: { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 },
+        ourQuarterPts: { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 },
+        oppQuarterPts: { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 },
+        events: [] // { id, period, type, playerId, points, runningTotal, label }
+      };
+    }
+
+    function createDefaultTeamState(teamId) {
+      const roster = TEAM_CONFIG[teamId].defaultRoster.map(p => ({ ...p }));
+      const firstGame = createEmptyGame(teamId);
+      return {
+        roster,
+        selectedPlayerId: roster[0] ? roster[0].id : null,
+        activeGameId: firstGame.id,
+        games: [firstGame]
+      };
+    }
+
+    function loadBookState() {
+      try {
+        const raw = localStorage.getItem(BOOK_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.teams && parsed.teams.ardsley_jv && parsed.teams.rockfish) {
+            if (!parsed.activeTeam || !TEAM_CONFIG[parsed.activeTeam]) {
+              parsed.activeTeam = 'ardsley_jv';
+            }
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load scorebook state:', e);
+      }
+      return {
+        activeTeam: 'ardsley_jv',
+        teams: {
+          ardsley_jv: createDefaultTeamState('ardsley_jv'),
+          rockfish: createDefaultTeamState('rockfish')
+        }
+      };
+    }
+
+    function saveBookState() {
+      try {
+        localStorage.setItem(BOOK_STORAGE_KEY, JSON.stringify(bookState));
+      } catch (e) {
+        console.error('Failed to save scorebook state:', e);
+      }
+    }
+
+    function loadBookSettings() {
+      try {
+        const raw = localStorage.getItem(BOOK_SETTINGS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { sheetsUrl: '' };
+    }
+
+    function saveBookSettingsToStorage() {
+      try {
+        localStorage.setItem(BOOK_SETTINGS_KEY, JSON.stringify(bookSettings));
+      } catch (e) {}
+    }
+
+    function getActiveTeamData() {
+      const tid = bookState.activeTeam || 'ardsley_jv';
+      if (!bookState.teams[tid]) {
+        bookState.teams[tid] = createDefaultTeamState(tid);
+      }
+      const tData = bookState.teams[tid];
+      if (!Array.isArray(tData.roster) || tData.roster.length === 0) {
+        tData.roster = TEAM_CONFIG[tid].defaultRoster.map(p => ({ ...p }));
+      }
+      if (!Array.isArray(tData.games) || tData.games.length === 0) {
+        const g = createEmptyGame(tid);
+        tData.games = [g];
+        tData.activeGameId = g.id;
+      }
+      if (!tData.selectedPlayerId || !tData.roster.some(p => p.id === tData.selectedPlayerId)) {
+        tData.selectedPlayerId = tData.roster[0].id;
+      }
+      return tData;
+    }
+
+    function getActiveGame() {
+      const tData = getActiveTeamData();
+      let game = tData.games.find(g => g.id === tData.activeGameId);
+      if (!game) {
+        game = tData.games[0];
+        tData.activeGameId = game.id;
+      }
+      if (!game.ourQuarterPts) game.ourQuarterPts = { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 };
+      if (!game.oppQuarterPts) game.oppQuarterPts = { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 };
+      if (!game.oppFoulsByPeriod) game.oppFoulsByPeriod = { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 };
+      if (!Array.isArray(game.events)) game.events = [];
+      if (!Array.isArray(game.starters)) game.starters = [];
+      return game;
+    }
+
+    // =========================================================================
+    // 2. STATS CALCULATION ENGINE
+    // =========================================================================
+    function computePlayerStatsForGame(game, playerId) {
+      const st = {
+        pts: 0, fgm: 0, fga: 0, tpm: 0, tpa: 0, ftm: 0, fta: 0,
+        oreb: 0, dreb: 0, reb: 0, ast: 0, stl: 0, blk: 0, to: 0, pf: 0, tech: 0,
+        qtrPts: { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 },
+        qtrPf: { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 }
+      };
+      (game.events || []).forEach(ev => {
+        if (ev.playerId !== playerId) return;
+        const per = ev.period || 'Q1';
+        switch (ev.type) {
+          case '2PM': st.pts += 2; st.fgm += 1; st.fga += 1; st.qtrPts[per] = (st.qtrPts[per] || 0) + 2; break;
+          case '2PA': st.fga += 1; break;
+          case '3PM': st.pts += 3; st.fgm += 1; st.fga += 1; st.tpm += 1; st.tpa += 1; st.qtrPts[per] = (st.qtrPts[per] || 0) + 3; break;
+          case '3PA': st.fga += 1; st.tpa += 1; break;
+          case 'FTM': st.pts += 1; st.ftm += 1; st.fta += 1; st.qtrPts[per] = (st.qtrPts[per] || 0) + 1; break;
+          case 'FTA': st.fta += 1; break;
+          case 'OREB': st.oreb += 1; st.reb += 1; break;
+          case 'DREB': st.dreb += 1; st.reb += 1; break;
+          case 'AST': st.ast += 1; break;
+          case 'STL': st.stl += 1; break;
+          case 'BLK': st.blk += 1; break;
+          case 'TO': st.to += 1; break;
+          case 'PF': st.pf += 1; st.qtrPf[per] = (st.qtrPf[per] || 0) + 1; break;
+          case 'TECH': st.pf += 1; st.tech += 1; st.qtrPf[per] = (st.qtrPf[per] || 0) + 1; break;
+        }
+      });
+      return st;
+    }
+
+    function getActiveFoulPeriods(game) {
+      const ruleMode = game.foulRuleMode || (game.teamId === 'ardsley_jv' ? 'hs_qtr' : 'travel_half');
+      const per = game.period || 'Q1';
+      if (ruleMode === 'hs_qtr') {
+        return [per];
+      }
+      // Travel / AAU half-based accumulation (Q1+Q2 = 1st Half, Q3+Q4+OT = 2nd Half)
+      if (per === 'Q1' || per === 'Q2') return ['Q1', 'Q2'];
+      return ['Q3', 'Q4', 'OT'];
+    }
+
+    function computeTeamTotalsForGame(game) {
+      let ourScore = 0;
+      let ourFoulsCount = 0;
+      const relevantPeriods = getActiveFoulPeriods(game);
+      (game.events || []).forEach(ev => {
+        if (ev.points) ourScore += ev.points;
+        if ((ev.type === 'PF' || ev.type === 'TECH') && relevantPeriods.includes(ev.period)) {
+          ourFoulsCount += 1;
+        }
+      });
+      let oppFoulsCount = 0;
+      relevantPeriods.forEach(p => {
+        oppFoulsCount += (game.oppFoulsByPeriod && game.oppFoulsByPeriod[p]) || 0;
+      });
+      return {
+        ourScore,
+        oppScore: game.oppScore || 0,
+        ourFoulsPeriod: ourFoulsCount,
+        oppFoulsPeriod: oppFoulsCount
+      };
+    }
+
+    function computeTeamRecord(teamId) {
+      const tData = bookState.teams[teamId];
+      if (!tData || !Array.isArray(tData.games)) return '0-0';
+      let wins = 0;
+      let losses = 0;
+      tData.games.forEach(g => {
+        const tot = computeTeamTotalsForGame(g);
+        if (tot.ourScore === 0 && tot.oppScore === 0 && (!g.events || g.events.length === 0)) return;
+        if (tot.ourScore > tot.oppScore) wins++;
+        else if (tot.oppScore > tot.ourScore) losses++;
+      });
+      return `${wins}-${losses}`;
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION, TEAM SWITCHING & GAME ACTIONS
+    // =========================================================================
+    function selectTeam(teamId) {
+      if (!TEAM_CONFIG[teamId]) return;
+      bookState.activeTeam = teamId;
+      saveBookState();
+      applyScorebookIcon();
+      renderAll();
+    }
+
+    function switchMainTab(tab) {
+      activeMainTab = tab;
+      renderAll();
+    }
+
+    function selectActivePlayer(playerId) {
+      const tData = getActiveTeamData();
+      tData.selectedPlayerId = playerId;
+      saveBookState();
+      renderLiveScorebook();
+    }
+
+    function updateGameMeta(field, value) {
+      const game = getActiveGame();
+      game[field] = value;
+      saveBookState();
+      if (field === 'opponent') {
+        document.getElementById('sb-opp-name').textContent = value.trim() || 'Opponent';
+      }
+    }
+
+    function createNewGameForActiveTeam() {
+      const tid = bookState.activeTeam;
+      const tData = getActiveTeamData();
+      const newGame = createEmptyGame(tid);
+      tData.games.unshift(newGame);
+      tData.activeGameId = newGame.id;
+      activeMainTab = 'live';
+      saveBookState();
+      renderAll();
+      showToast(`Started new ${TEAM_CONFIG[tid].name} game!`);
+    }
+
+    function loadSavedGame(gameId) {
+      const tData = getActiveTeamData();
+      if (tData.games.some(g => g.id === gameId)) {
+        tData.activeGameId = gameId;
+        activeMainTab = 'live';
+        saveBookState();
+        renderAll();
+      }
+    }
+
+    function setPeriod(period) {
+      const game = getActiveGame();
+      game.period = period;
+      saveBookState();
+      renderAll();
+    }
+
+    function toggleFoulRuleMode() {
+      const game = getActiveGame();
+      const current = game.foulRuleMode || (game.teamId === 'ardsley_jv' ? 'hs_qtr' : 'travel_half');
+      game.foulRuleMode = current === 'hs_qtr' ? 'travel_half' : 'hs_qtr';
+      saveBookState();
+      renderAll();
+      showToast(game.foulRuleMode === 'hs_qtr' ? 'High School Rules: 5 Fouls/Qtr -> 2-Shot Bonus' : 'Travel/AAU Rules: 7/10 Fouls/Half');
+    }
+
+    function togglePossession() {
+      const game = getActiveGame();
+      game.possession = game.possession === 'opp' ? 'us' : 'opp';
+      saveBookState();
+      renderScoreboardOnly();
+    }
+
+    function togglePlayerStarter(playerId) {
+      const game = getActiveGame();
+      if (!Array.isArray(game.starters)) game.starters = [];
+      const idx = game.starters.indexOf(playerId);
+      if (idx >= 0) {
+        game.starters.splice(idx, 1);
+      } else {
+        if (game.starters.length >= 5) {
+          showToast('Already have 5 starters selected!', true);
+          return;
+        }
+        game.starters.push(playerId);
+      }
+      saveBookState();
+      renderAll();
+    }
+
+    function toggleSelectedPlayerStarter() {
+      const tData = getActiveTeamData();
+      if (tData.selectedPlayerId) {
+        togglePlayerStarter(tData.selectedPlayerId);
+      }
+    }
+
+    function recordPlayerEvent(type) {
+      const tData = getActiveTeamData();
+      const game = getActiveGame();
+      const player = tData.roster.find(p => p.id === tData.selectedPlayerId);
+      if (!player) {
+        showToast('Tap a player first!', true);
+        return;
+      }
+
+      const ptsMap = { '2PM': 2, '3PM': 3, 'FTM': 1 };
+      const points = ptsMap[type] || 0;
+      const prevScore = computeTeamTotalsForGame(game).ourScore;
+      const newScore = prevScore + points;
+
+      if (points > 0) {
+        game.ourQuarterPts[game.period] = (game.ourQuarterPts[game.period] || 0) + points;
+      }
+
+      const labelMap = {
+        '2PM': '2PT Make (+2)',
+        '2PA': '2PT Miss',
+        '3PM': '3PT Make (+3)',
+        '3PA': '3PT Miss',
+        'FTM': 'FT Make (+1)',
+        'FTA': 'FT Miss',
+        'OREB': 'Off. Rebound',
+        'DREB': 'Def. Rebound',
+        'AST': 'Assist',
+        'STL': 'Steal',
+        'BLK': 'Block',
+        'TO': 'Turnover',
+        'PF': 'Personal Foul',
+        'TECH': 'Technical Foul (T)'
+      };
+
+      game.events.push({
+        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        period: game.period,
+        type,
+        playerId: player.id,
+        playerNumber: player.number,
+        playerName: player.name,
+        points,
+        runningTotal: points > 0 ? newScore : null,
+        label: `#${player.number} ${player.name} — ${labelMap[type]}`
+      });
+
+      saveBookState();
+      renderAll();
+      showToast(`#${player.number} ${player.name}: ${labelMap[type]}`);
+    }
+
+    function addOpponentPoints(pts) {
+      const game = getActiveGame();
+      const oppNumInput = document.getElementById('opp-jersey-input');
+      const oppJersey = oppNumInput ? oppNumInput.value.trim() : '';
+      if (oppNumInput) oppNumInput.value = '';
+
+      game.oppScore = Math.max(0, (game.oppScore || 0) + pts);
+      game.oppQuarterPts[game.period] = Math.max(0, (game.oppQuarterPts[game.period] || 0) + pts);
+      const whoTag = oppJersey ? `Opp #${oppJersey}` : 'Opponent';
+      game.events.push({
+        id: 'ev_' + Date.now(),
+        period: game.period,
+        type: 'OPP_PTS',
+        points: 0,
+        oppPoints: pts,
+        label: `${whoTag} +${pts} PTS (${game.oppScore})`
+      });
+      saveBookState();
+      renderAll();
+    }
+
+    function addOpponentFoul() {
+      const game = getActiveGame();
+      const oppNumInput = document.getElementById('opp-jersey-input');
+      const oppJersey = oppNumInput ? oppNumInput.value.trim() : '';
+      if (oppNumInput) oppNumInput.value = '';
+
+      if (!game.oppFoulsByPeriod) game.oppFoulsByPeriod = { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 };
+      game.oppFoulsByPeriod[game.period] = (game.oppFoulsByPeriod[game.period] || 0) + 1;
+      const totals = computeTeamTotalsForGame(game);
+      const whoTag = oppJersey ? `Opp #${oppJersey}` : 'Opponent';
+      game.events.push({
+        id: 'ev_' + Date.now(),
+        period: game.period,
+        type: 'OPP_PF',
+        points: 0,
+        label: `${whoTag} Foul (Team Fouls: ${totals.oppFoulsPeriod})`
+      });
+      saveBookState();
+      renderAll();
+    }
+
+    function useTimeout(side) {
+      const game = getActiveGame();
+      if (side === 'us') {
+        game.ourTimeouts = game.ourTimeouts > 0 ? game.ourTimeouts - 1 : 5;
+        saveBookState();
+        renderAll();
+        showToast(`Our Timeouts remaining: ${game.ourTimeouts}`);
+      } else {
+        const cur = game.oppTimeouts ?? 5;
+        game.oppTimeouts = cur > 0 ? cur - 1 : 5;
+        saveBookState();
+        renderAll();
+        showToast(`Opponent Timeouts remaining: ${game.oppTimeouts}`);
+      }
+    }
+
+    function undoLastEvent() {
+      const game = getActiveGame();
+      if (!game.events || game.events.length === 0) {
+        showToast('Nothing to undo', true);
+        return;
+      }
+      const last = game.events.pop();
+      const per = last.period || 'Q1';
+      if (last.points && last.points > 0) {
+        game.ourQuarterPts[per] = Math.max(0, (game.ourQuarterPts[per] || 0) - last.points);
+      } else if (last.type === 'OPP_PTS') {
+        const oppPts = last.oppPoints || 0;
+        game.oppScore = Math.max(0, (game.oppScore || 0) - oppPts);
+        game.oppQuarterPts[per] = Math.max(0, (game.oppQuarterPts[per] || 0) - oppPts);
+      } else if (last.type === 'OPP_PF') {
+        if (game.oppFoulsByPeriod && game.oppFoulsByPeriod[per] > 0) {
+          game.oppFoulsByPeriod[per] -= 1;
+        }
+      }
+      saveBookState();
+      renderAll();
+      showToast(`Undid: ${last.label}`);
+    }
+
+    // =========================================================================
+    // 4. ROSTER MANAGEMENT
+    // =========================================================================
+    function handleAddPlayer(e) {
+      e.preventDefault();
+      const numEl = document.getElementById('new-player-number');
+      const nameEl = document.getElementById('new-player-name');
+      const number = (numEl.value || '').trim();
+      const name = (nameEl.value || '').trim();
+      if (!number || !name) return;
+
+      const tData = getActiveTeamData();
+      const newPlayer = {
+        id: 'plr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        number,
+        name
+      };
+      tData.roster.push(newPlayer);
+      if (!tData.selectedPlayerId) tData.selectedPlayerId = newPlayer.id;
+      numEl.value = '';
+      nameEl.value = '';
+      saveBookState();
+      renderAll();
+      showToast(`Added #${number} ${name}`);
+    }
+
+    function updateRosterPlayer(playerId, field, value) {
+      const tData = getActiveTeamData();
+      const plr = tData.roster.find(p => p.id === playerId);
+      if (!plr) return;
+      const trimmed = value.trim();
+      if (trimmed) {
+        plr[field] = trimmed;
+        saveBookState();
+        renderAll();
+      }
+    }
+
+    function removeRosterPlayer(playerId) {
+      const tData = getActiveTeamData();
+      if (tData.roster.length <= 1) {
+        showToast('Roster must keep at least 1 player', true);
+        return;
+      }
+      tData.roster = tData.roster.filter(p => p.id !== playerId);
+      if (tData.selectedPlayerId === playerId) {
+        tData.selectedPlayerId = tData.roster[0].id;
+      }
+      saveBookState();
+      renderAll();
+      showToast('Player removed');
+    }
+
+    // =========================================================================
+    // 5. RENDERING ENGINE
+    // =========================================================================
+    function renderAll() {
+      const tid = bookState.activeTeam || 'ardsley_jv';
+      const teamCfg = TEAM_CONFIG[tid];
+
+      // Team Switcher Tabs
+      ['ardsley_jv', 'rockfish'].forEach(id => {
+        const tabBtn = document.getElementById(`team-tab-${id}`);
+        const logoBox = document.getElementById(`team-logo-${id}`);
+        const recBadge = document.getElementById(`team-record-${id}`);
+        if (logoBox) logoBox.innerHTML = getTeamLogoSVG(id, 40);
+        if (recBadge) recBadge.textContent = computeTeamRecord(id);
+        if (tabBtn) {
+          tabBtn.className = id === tid
+            ? `py-2 px-3 rounded-xl flex items-center justify-between gap-2 transition ${TEAM_CONFIG[id].activeTabClass}`
+            : 'py-2 px-3 rounded-xl flex items-center justify-between gap-2 transition bg-slate-950/60 text-slate-300 hover:bg-slate-800/80 border border-transparent';
+        }
+      });
+
+      // Top Navigation Buttons & Panels
+      ['live', 'boxscore', 'roster', 'games'].forEach(tab => {
+        const navBtn = document.getElementById(`nav-${tab}-btn`);
+        const panel = document.getElementById(`tab-${tab}`);
+        const isActive = activeMainTab === tab;
+        if (navBtn) {
+          navBtn.className = isActive
+            ? 'px-2.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1 bg-amber-500 text-slate-950 shadow-md'
+            : 'px-2.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300';
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', !isActive);
+        }
+      });
+
+      if (activeMainTab === 'live') renderLiveScorebook();
+      else if (activeMainTab === 'boxscore') renderBoxScoreView();
+      else if (activeMainTab === 'roster') renderRosterManager();
+      else if (activeMainTab === 'games') renderGamesList();
+    }
+
+    function renderScoreboardOnly() {
+      const tid = bookState.activeTeam || 'ardsley_jv';
+      const teamCfg = TEAM_CONFIG[tid];
+      const game = getActiveGame();
+      const totals = computeTeamTotalsForGame(game);
+
+      const oppInput = document.getElementById('game-opponent-input');
+      if (oppInput && document.activeElement !== oppInput) {
+        oppInput.value = game.opponent || '';
+      }
+      const dateInput = document.getElementById('game-date-input');
+      if (dateInput) dateInput.value = game.date || getTodayISO();
+
+      const sbOurLogo = document.getElementById('sb-our-logo');
+      if (sbOurLogo) sbOurLogo.innerHTML = getTeamLogoSVG(tid, 24);
+      const sbOurName = document.getElementById('sb-our-name');
+      if (sbOurName) {
+        sbOurName.textContent = teamCfg.name;
+        sbOurName.className = tid === 'ardsley_jv'
+          ? 'text-xs sm:text-sm font-black uppercase tracking-wide text-yellow-300 truncate'
+          : 'text-xs sm:text-sm font-black uppercase tracking-wide text-blue-300 truncate';
+      }
+      document.getElementById('sb-opp-name').textContent = (game.opponent || '').trim() || 'Opponent';
+
+      document.getElementById('sb-our-score').textContent = totals.ourScore;
+      document.getElementById('sb-opp-score').textContent = totals.oppScore;
+      document.getElementById('period-select').value = game.period || 'Q1';
+
+      const ruleMode = game.foulRuleMode || (game.teamId === 'ardsley_jv' ? 'hs_qtr' : 'travel_half');
+      const ruleBtn = document.getElementById('foul-rule-btn');
+      if (ruleBtn) {
+        ruleBtn.textContent = ruleMode === 'hs_qtr' ? 'Rules: HS (5/Qtr)' : 'Rules: Travel (7/10 Half)';
+      }
+
+      const possBtn = document.getElementById('possession-btn');
+      if (possBtn) {
+        possBtn.textContent = game.possession === 'opp' ? 'POSS ►' : '◄ POSS';
+      }
+
+      const getBonusText = (fouls) => {
+        if (ruleMode === 'hs_qtr') {
+          return fouls >= 5 ? ' (2-SHOT BONUS)' : '';
+        }
+        if (fouls >= 10) return ' (DBL BONUS)';
+        if (fouls >= 7) return ' (1&1 BONUS)';
+        return '';
+      };
+
+      const inBonus = (fouls) => ruleMode === 'hs_qtr' ? fouls >= 5 : fouls >= 7;
+
+      const foulsBadge = document.getElementById('sb-our-fouls-badge');
+      foulsBadge.textContent = `Fouls: ${totals.ourFoulsPeriod}${getBonusText(totals.ourFoulsPeriod)}`;
+      foulsBadge.className = inBonus(totals.ourFoulsPeriod)
+        ? 'font-mono font-extrabold px-2 py-0.5 rounded bg-rose-950 border border-rose-500/60 text-rose-300'
+        : 'font-mono font-extrabold px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300';
+
+      document.getElementById('sb-our-to-btn').textContent = `TO: ${game.ourTimeouts ?? 5}`;
+      const oppFoulBtn = document.getElementById('sb-opp-fouls-btn');
+      oppFoulBtn.textContent = `F:${totals.oppFoulsPeriod}${inBonus(totals.oppFoulsPeriod) ? '★' : ''}`;
+      const oppToBtn = document.getElementById('sb-opp-to-btn');
+      if (oppToBtn) oppToBtn.textContent = `TO:${game.oppTimeouts ?? 5}`;
+
+      // Quarter line score
+      const periods = ['Q1', 'Q2', 'Q3', 'Q4', 'OT'];
+      const ourQ = game.ourQuarterPts || {};
+      const oppQ = game.oppQuarterPts || {};
+      document.getElementById('quarter-linescore-body').innerHTML = `
+        <tr class="text-white border-b border-slate-800/60">
+          <td class="text-left font-sans font-extrabold py-0.5 truncate max-w-[75px]">${escapeHtml(teamCfg.name)}</td>
+          ${periods.map(p => `<td>${ourQ[p] || 0}</td>`).join('')}
+          <td class="font-black text-emerald-400">${totals.ourScore}</td>
+        </tr>
+        <tr class="text-slate-300">
+          <td class="text-left font-sans font-bold py-0.5 truncate max-w-[75px]">${escapeHtml((game.opponent || '').trim() || 'OPP')}</td>
+          ${periods.map(p => `<td>${oppQ[p] || 0}</td>`).join('')}
+          <td class="font-black text-white">${totals.oppScore}</td>
+        </tr>
+      `;
+
+      // Official Running Score Strip ("The Book")
+      const scoringEvents = (game.events || []).filter(ev => ev.points && ev.points > 0);
+      const lastFeed = document.getElementById('last-play-feed');
+      if (lastFeed) {
+        const lastEv = (game.events || [])[game.events.length - 1];
+        lastFeed.textContent = lastEv ? lastEv.label : 'Ready for tip-off';
+      }
+
+      const strip = document.getElementById('running-score-strip');
+      if (strip) {
+        const maxDisplay = Math.max(30, totals.ourScore + 6);
+        const pointOwners = {};
+        let cursor = 0;
+        scoringEvents.forEach(ev => {
+          for (let i = 1; i <= ev.points; i++) {
+            cursor++;
+            pointOwners[cursor] = { number: ev.playerNumber, isFinalOfShot: i === ev.points };
+          }
+        });
+
+        const cells = [];
+        for (let pt = 1; pt <= maxDisplay; pt++) {
+          const owner = pointOwners[pt];
+          if (owner) {
+            cells.push(`
+              <div class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex flex-col items-center leading-tight" title="Point #${pt} by #${owner.number}">
+                <span class="line-through font-black text-[10px]">${pt}</span>
+                <span class="text-[8px] font-bold text-amber-300">#${escapeHtml(owner.number || '?')}</span>
+              </div>
+            `);
+          } else {
+            cells.push(`
+              <div class="shrink-0 px-1.5 py-0.5 rounded bg-slate-900/70 border border-slate-800/80 text-slate-600 flex flex-col items-center leading-tight">
+                <span class="text-[10px]">${pt}</span>
+                <span class="text-[8px] opacity-0">-</span>
+              </div>
+            `);
+          }
+        }
+        strip.innerHTML = cells.join('');
+        if (totals.ourScore > 0) {
+          strip.scrollLeft = Math.max(0, (totals.ourScore - 4) * 32);
+        }
+      }
+    }
+
+    function renderLiveScorebook() {
+      renderScoreboardOnly();
+      const tData = getActiveTeamData();
+      const game = getActiveGame();
+      const starters = Array.isArray(game.starters) ? game.starters : [];
+
+      const startersPill = document.getElementById('starters-count-pill');
+      if (startersPill) {
+        startersPill.textContent = `★ ${starters.length}/5 Starters`;
+        startersPill.className = starters.length === 5
+          ? 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300'
+          : 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300';
+      }
+
+      // Player grid
+      const grid = document.getElementById('live-player-grid');
+      grid.innerHTML = tData.roster.map(p => {
+        const st = computePlayerStatsForGame(game, p.id);
+        const isSelected = tData.selectedPlayerId === p.id;
+        const isStarter = starters.includes(p.id);
+        const fouledOut = st.pf >= 5;
+        return `
+          <button onclick="selectActivePlayer('${p.id}')" class="p-2.5 rounded-xl border text-left transition flex items-center justify-between gap-2 ${
+            isSelected
+              ? 'bg-amber-500/20 border-amber-400 shadow-md shadow-amber-500/10'
+              : 'bg-slate-950/80 hover:bg-slate-800/80 border-slate-800'
+          }">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-lg font-mono font-black text-xs flex items-center justify-center shrink-0 ${
+                isSelected ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-200'
+              }">#${escapeHtml(p.number)}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-white truncate">${isStarter ? '<span class="text-amber-400 mr-0.5">★</span>' : ''}${escapeHtml(p.name)}</div>
+                <div class="text-[10px] font-mono ${fouledOut ? 'text-rose-400 font-extrabold' : 'text-slate-400'}">
+                  ${st.reb}R • ${st.ast}A • ${st.pf}F${st.tech > 0 ? `(${st.tech}T)` : ''}
+                </div>
+              </div>
+            </div>
+            <span class="font-mono text-sm font-black ${st.pts > 0 ? 'text-emerald-400' : 'text-slate-500'} shrink-0">${st.pts}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Selected player action pad header
+      const activePlayer = tData.roster.find(p => p.id === tData.selectedPlayerId) || tData.roster[0];
+      if (activePlayer) {
+        const st = computePlayerStatsForGame(game, activePlayer.id);
+        const isStarter = starters.includes(activePlayer.id);
+        document.getElementById('pad-player-jersey').textContent = `#${activePlayer.number}`;
+        document.getElementById('pad-player-name').textContent = activePlayer.name;
+        document.getElementById('pad-player-pts').textContent = st.pts;
+        document.getElementById('pad-player-line').textContent =
+          `${st.fgm}/${st.fga} FG • ${st.tpm}/${st.tpa} 3PT • ${st.ftm}/${st.fta} FT • ${st.reb} REB • ${st.ast} AST • ${st.pf} PF${st.tech > 0 ? ` (${st.tech}T)` : ''}`;
+        const starterBtn = document.getElementById('pad-starter-btn');
+        if (starterBtn) {
+          starterBtn.textContent = isStarter ? '★ Starter' : '☆ Starter';
+          starterBtn.className = isStarter
+            ? 'text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/50 transition'
+            : 'text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700 transition';
+        }
+        const warn = document.getElementById('pad-foul-warning');
+        if (st.pf >= 5 || st.tech >= 2) {
+          warn.textContent = st.tech >= 2 ? 'EJECTED (2T)' : 'FOULED OUT (5)';
+          warn.classList.remove('hidden');
+        } else if (st.pf === 4) {
+          warn.textContent = '4 FOULS';
+          warn.classList.remove('hidden');
+        } else {
+          warn.classList.add('hidden');
+        }
+      }
+
+      // Play-by-play feed
+      const feed = document.getElementById('play-by-play-list');
+      const recent = [...(game.events || [])].reverse();
+      if (recent.length === 0) {
+        feed.innerHTML = `<div class="text-slate-500 text-center py-4">No plays logged yet. Tap a player on the left, then tap a stat button above.</div>`;
+      } else {
+        feed.innerHTML = recent.map(ev => `
+          <div class="flex items-center justify-between bg-slate-950/70 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 shrink-0">${ev.period}</span>
+              <span class="text-slate-200 truncate">${escapeHtml(ev.label)}</span>
+            </div>
+            ${ev.runningTotal ? `<span class="font-mono text-[11px] font-black text-emerald-400 shrink-0 ml-2">${ev.runningTotal}</span>` : ''}
+          </div>
+        `).join('');
+      }
+    }
+
+    function setBoxScoreScope(scope) {
+      boxScoreScope = scope;
+      renderBoxScoreView();
+    }
+
+    function renderBoxScoreView() {
+      const teamCfg = TEAM_CONFIG[bookState.activeTeam];
+      const tData = getActiveTeamData();
+      const game = getActiveGame();
+      const gamesToSum = boxScoreScope === 'season' ? tData.games : [game];
+
+      const gameBtn = document.getElementById('bs-mode-game');
+      const seasonBtn = document.getElementById('bs-mode-season');
+      if (gameBtn && seasonBtn) {
+        gameBtn.className = boxScoreScope === 'game'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300';
+        seasonBtn.className = boxScoreScope === 'season'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300';
+      }
+
+      document.getElementById('boxscore-heading').textContent = boxScoreScope === 'season'
+        ? `${teamCfg.name} — Season Box Score (${tData.games.length} Games)`
+        : `${teamCfg.name} vs. ${game.opponent || 'Opponent'} — Box Score`;
+      document.getElementById('boxscore-subheading').textContent = boxScoreScope === 'season'
+        ? 'Cumulative stats across all saved games'
+        : `${game.date} • ${game.period}`;
+
+      const teamTot = { pts: 0, fgm: 0, fga: 0, tpm: 0, tpa: 0, ftm: 0, fta: 0, reb: 0, oreb: 0, dreb: 0, ast: 0, stl: 0, blk: 0, to: 0, pf: 0, tech: 0 };
+      const starters = Array.isArray(game.starters) ? game.starters : [];
+
+      document.getElementById('boxscore-tbody').innerHTML = tData.roster.map(p => {
+        const agg = {
+          pts: 0, fgm: 0, fga: 0, tpm: 0, tpa: 0, ftm: 0, fta: 0,
+          reb: 0, oreb: 0, dreb: 0, ast: 0, stl: 0, blk: 0, to: 0, pf: 0, tech: 0,
+          qtrPts: { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 },
+          qtrPf: { Q1: 0, Q2: 0, Q3: 0, Q4: 0, OT: 0 }
+        };
+        gamesToSum.forEach(g => {
+          const s = computePlayerStatsForGame(g, p.id);
+          ['pts','fgm','fga','tpm','tpa','ftm','fta','reb','oreb','dreb','ast','stl','blk','to','pf','tech'].forEach(k => { agg[k] += s[k]; });
+          ['Q1','Q2','Q3','Q4','OT'].forEach(q => {
+            agg.qtrPts[q] += (s.qtrPts[q] || 0);
+            agg.qtrPf[q] += (s.qtrPf[q] || 0);
+          });
+        });
+        ['pts','fgm','fga','tpm','tpa','ftm','fta','reb','oreb','dreb','ast','stl','blk','to','pf','tech'].forEach(k => { teamTot[k] += agg[k]; });
+
+        const isStarter = boxScoreScope === 'game' && starters.includes(p.id);
+        const qtrSummary = ['Q1','Q2','Q3','Q4','OT'].map(q => `${q}:${agg.qtrPts[q]}p/${agg.qtrPf[q]}f`).join(' ');
+
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="text-left py-2 px-3 font-sans font-bold text-white">
+              <span class="font-mono text-amber-400 mr-1.5">#${escapeHtml(p.number)}</span>${isStarter ? '<span class="text-amber-400 mr-1" title="Starter">★</span>' : ''}${escapeHtml(p.name)}
+            </td>
+            <td class="py-2 px-2 font-extrabold text-emerald-400">${agg.pts}</td>
+            <td class="py-2 px-2 text-slate-300">${agg.fgm}-${agg.fga}</td>
+            <td class="py-2 px-2 text-slate-300">${agg.tpm}-${agg.tpa}</td>
+            <td class="py-2 px-2 text-slate-300">${agg.ftm}-${agg.fta}</td>
+            <td class="py-2 px-2 font-bold text-white">${agg.reb}</td>
+            <td class="py-2 px-2 text-slate-400">${agg.oreb}</td>
+            <td class="py-2 px-2 text-slate-400">${agg.dreb}</td>
+            <td class="py-2 px-2 text-sky-300">${agg.ast}</td>
+            <td class="py-2 px-2 text-slate-300">${agg.stl}</td>
+            <td class="py-2 px-2 text-slate-300">${agg.blk}</td>
+            <td class="py-2 px-2 text-amber-300">${agg.to}</td>
+            <td class="py-2 px-2 text-rose-300">${agg.pf}${agg.tech > 0 ? ` (${agg.tech}T)` : ''}</td>
+            <td class="py-2 px-3 text-[10px] text-slate-400">${qtrSummary}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('boxscore-tfoot').innerHTML = `
+        <tr>
+          <td class="text-left py-2.5 px-3 font-sans">TEAM TOTALS</td>
+          <td class="py-2.5 px-2 text-emerald-400">${teamTot.pts}</td>
+          <td class="py-2.5 px-2">${teamTot.fgm}-${teamTot.fga}</td>
+          <td class="py-2.5 px-2">${teamTot.tpm}-${teamTot.tpa}</td>
+          <td class="py-2.5 px-2">${teamTot.ftm}-${teamTot.fta}</td>
+          <td class="py-2.5 px-2">${teamTot.reb}</td>
+          <td class="py-2.5 px-2">${teamTot.oreb}</td>
+          <td class="py-2.5 px-2">${teamTot.dreb}</td>
+          <td class="py-2.5 px-2">${teamTot.ast}</td>
+          <td class="py-2.5 px-2">${teamTot.stl}</td>
+          <td class="py-2.5 px-2">${teamTot.blk}</td>
+          <td class="py-2.5 px-2">${teamTot.to}</td>
+          <td class="py-2.5 px-2">${teamTot.pf}${teamTot.tech > 0 ? ` (${teamTot.tech}T)` : ''}</td>
+          <td class="py-2.5 px-3 text-[10px] text-slate-400">—</td>
+        </tr>
+      `;
+    }
+
+    function renderRosterManager() {
+      const teamCfg = TEAM_CONFIG[bookState.activeTeam];
+      const tData = getActiveTeamData();
+      document.getElementById('roster-manager-title').textContent = `${teamCfg.name} Roster (${tData.roster.length} Players)`;
+
+      document.getElementById('roster-editor-list').innerHTML = tData.roster.map(p => `
+        <div class="flex items-center gap-2 bg-slate-950/90 border border-slate-800 rounded-xl p-2.5">
+          <input type="text" value="${escapeHtml(p.number)}" onchange="updateRosterPlayer('${p.id}', 'number', this.value)" class="w-12 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-center font-mono text-xs font-black text-amber-400 focus:outline-none" />
+          <input type="text" value="${escapeHtml(p.name)}" onchange="updateRosterPlayer('${p.id}', 'name', this.value)" class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none" />
+          <button onclick="removeRosterPlayer('${p.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800" title="Remove Player">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderGamesList() {
+      const teamCfg = TEAM_CONFIG[bookState.activeTeam];
+      const tData = getActiveTeamData();
+      document.getElementById('games-list-title').textContent = `${teamCfg.name} — Saved Games (${tData.games.length})`;
+
+      document.getElementById('games-list-container').innerHTML = tData.games.map(g => {
+        const totals = computeTeamTotalsForGame(g);
+        const isCurrent = g.id === tData.activeGameId;
+        const win = totals.ourScore > totals.oppScore;
+        const loss = totals.oppScore > totals.ourScore;
+        const badge = win ? '<span class="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">WIN</span>'
+          : (loss ? '<span class="text-[10px] font-black px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">LOSS</span>'
+          : '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400">IN PROGRESS</span>');
+
+        return `
+          <div onclick="loadSavedGame('${g.id}')" class="cursor-pointer rounded-2xl p-3.5 border transition space-y-2 ${isCurrent ? 'bg-slate-800/80 border-amber-500' : 'bg-slate-950/90 hover:bg-slate-800/50 border-slate-800'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono text-slate-400">${escapeHtml(g.date)}</span>
+              ${badge}
+            </div>
+            <div class="text-sm font-extrabold text-white truncate">vs. ${escapeHtml(g.opponent || 'Opponent')}</div>
+            <div class="flex items-baseline justify-between font-mono">
+              <span class="text-lg font-black text-white">${totals.ourScore} - ${totals.oppScore}</span>
+              <span class="text-[11px] text-slate-400">${(g.events || []).length} plays</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. EXPORT, CLIPBOARD & GOOGLE SHEETS SYNC
+    // =========================================================================
+    function copyBoxScoreText() {
+      const teamCfg = TEAM_CONFIG[bookState.activeTeam];
+      const tData = getActiveTeamData();
+      const game = getActiveGame();
+      const totals = computeTeamTotalsForGame(game);
+      const lines = [
+        `${teamCfg.name} vs. ${game.opponent || 'Opponent'} (${game.date})`,
+        `Score: ${teamCfg.name} ${totals.ourScore} — ${game.opponent || 'Opponent'} ${totals.oppScore} (${game.period})`,
+        ''
+      ];
+      tData.roster.forEach(p => {
+        const s = computePlayerStatsForGame(game, p.id);
+        if (s.pts > 0 || s.fga > 0 || s.reb > 0 || s.ast > 0 || s.pf > 0) {
+          lines.push(`#${p.number} ${p.name}: ${s.pts} PTS (${s.fgm}/${s.fga} FG, ${s.tpm}/${s.tpa} 3PT, ${s.ftm}/${s.fta} FT), ${s.reb} REB, ${s.ast} AST, ${s.stl} STL, ${s.pf} PF`);
+        }
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Box score copied to clipboard!');
+    }
+
+    function exportGameCSV() {
+      const teamCfg = TEAM_CONFIG[bookState.activeTeam];
+      const tData = getActiveTeamData();
+      const game = getActiveGame();
+      const headers = ['Team', 'Date', 'Opponent', 'Jersey', 'Player', 'PTS', 'FGM', 'FGA', '3PM', '3PA', 'FTM', 'FTA', 'REB', 'OREB', 'DREB', 'AST', 'STL', 'BLK', 'TO', 'PF'];
+      const rows = [headers.join(',')];
+
+      tData.roster.forEach(p => {
+        const s = computePlayerStatsForGame(game, p.id);
+        rows.push([
+          teamCfg.name, game.date, game.opponent || 'Opponent', p.number, p.name,
+          s.pts, s.fgm, s.fga, s.tpm, s.tpa, s.ftm, s.fta, s.reb, s.oreb, s.dreb, s.ast, s.stl, s.blk, s.to, s.pf
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      });
+
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${teamCfg.name.replace(/\s+/g, '_')}_vs_${(game.opponent || 'Opponent').replace(/\s+/g, '_')}_${game.date}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Game CSV exported!');
+    }
+
+    async function syncGameToGoogleSheets() {
+      const url = (bookSettings.sheetsUrl || '').trim();
+      if (!url) {
+        openSettingsModal();
+        showToast('Paste your Google Apps Script URL first', true);
+        return;
+      }
+      const teamCfg = TEAM_CONFIG[bookState.activeTeam];
+      const tData = getActiveTeamData();
+      const game = getActiveGame();
+      const totals = computeTeamTotalsForGame(game);
+      const timestamp = new Date().toISOString();
+
+      const rows = tData.roster.map(p => {
+        const s = computePlayerStatsForGame(game, p.id);
+        return {
+          timestamp,
+          team: teamCfg.name,
+          date: game.date,
+          opponent: game.opponent || 'Opponent',
+          finalScore: `${totals.ourScore}-${totals.oppScore}`,
+          jersey: p.number,
+          player: p.name,
+          pts: s.pts, fgm: s.fgm, fga: s.fga, tpm: s.tpm, tpa: s.tpa,
+          ftm: s.ftm, fta: s.fta, reb: s.reb, oreb: s.oreb, dreb: s.dreb,
+          ast: s.ast, stl: s.stl, blk: s.blk, to: s.to, pf: s.pf
+        };
+      });
+
+      showToast('Pushing game box score to Google Sheets...');
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'game_book', rows })
+        });
+        showToast('Game pushed to Google Sheets!');
+      } catch (e) {
+        showToast('Push failed — check Script URL', true);
+      }
+    }
+
+    // =========================================================================
+    // 7. SETTINGS, ICON GENERATOR & HELPERS
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById('book-sheets-url').value = bookSettings.sheetsUrl || '';
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveBookSettings() {
+      bookSettings.sheetsUrl = (document.getElementById('book-sheets-url').value || '').trim();
+      saveBookSettingsToStorage();
+      closeSettingsModal();
+      showToast('Settings saved!');
+    }
+
+    function copyBookAppsScript() {
+      const pre = document.getElementById('book-script-snippet');
+      const ta = document.createElement('textarea');
+      ta.value = pre.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Apps Script copied!');
+    }
+
+    function getTeamLogoSVG(teamId, size = 40) {
+      const uid = `${teamId}_${size}_${Math.random().toString(36).slice(2, 6)}`;
+      if (teamId === 'ardsley_jv') {
+        // Ardsley Panthers Royal Blue & Bright Yellow Circular Crest
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 200 200" class="w-full h-full block">
+            <defs>
+              <path id="ardTop_${uid}" d="M 32,100 A 68,68 0 1,1 168,100" />
+              <path id="ardBot_${uid}" d="M 28,106 A 72,72 0 0,0 172,106" />
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="#fef000" stroke="#0047bb" stroke-width="6" />
+            <circle cx="100" cy="100" r="60" fill="#fef000" stroke="#0047bb" stroke-width="4" />
+            <text fill="#0047bb" font-family="Inter, Impact, sans-serif" font-weight="900" font-size="25" letter-spacing="3">
+              <textPath href="#ardTop_${uid}" startOffset="50%" text-anchor="middle">ARDSLEY</textPath>
+            </text>
+            <text fill="#0047bb" font-family="Inter, Impact, sans-serif" font-weight="900" font-size="21" letter-spacing="2">
+              <textPath href="#ardBot_${uid}" startOffset="50%" text-anchor="middle">PANTHERS</textPath>
+            </text>
+            <!-- Stylized Pouncing Royal Blue Panther -->
+            <g fill="#0047bb" stroke="#fef000" stroke-width="2" stroke-linejoin="round">
+              <path d="M 30,115 C 34,92 56,74 84,68 L 80,56 C 92,54 104,60 112,68 C 128,70 144,78 152,92 L 164,98 L 154,108 C 148,118 136,120 124,116 L 122,126 C 110,124 104,114 108,102 L 94,104 C 86,122 68,136 46,134 C 34,132 28,124 30,115 Z" />
+              <path d="M 126,114 C 142,110 164,114 170,130 C 174,142 162,150 148,146 C 138,142 132,130 126,114 Z" />
+            </g>
+            <!-- Panther Eye, Roaring Fangs, Whiskers & Claws -->
+            <circle cx="127" cy="83" r="3.5" fill="#ffffff" />
+            <path d="M 122,96 L 136,96 L 132,106 L 124,106 Z" fill="#fef000" />
+            <path d="M 124,96 L 127,103 L 130,96 Z M 126,107 L 129,101 L 132,107 Z" fill="#ffffff" />
+            <g stroke="#fef000" stroke-width="1.8" stroke-linecap="round">
+              <line x1="146" y1="98" x2="180" y2="95" />
+              <line x1="146" y1="102" x2="182" y2="104" />
+              <line x1="145" y1="106" x2="176" y2="112" />
+            </g>
+            <g fill="#ffffff">
+              <polygon points="58,125 62,135 66,125" />
+              <polygon points="69,126 73,136 77,126" />
+              <polygon points="80,124 84,134 88,123" />
+              <polygon points="140,132 134,139 143,138" />
+              <polygon points="144,140 138,147 147,146" />
+            </g>
+          </svg>
+        `;
+      }
+
+      // Dobbs Ferry Rockfish Basketball Circular Crest
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 200 200" class="w-full h-full block">
+          <defs>
+            <path id="rfTop_${uid}" d="M 32,96 A 68,68 0 1,1 168,96" />
+            <path id="rfBot_${uid}" d="M 28,108 A 72,72 0 0,0 172,108" />
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="#1e3a8a" stroke="#0f172a" stroke-width="4" />
+          <text fill="#ffffff" font-family="Inter, Impact, sans-serif" font-weight="900" font-size="21" letter-spacing="1.5">
+            <textPath href="#rfTop_${uid}" startOffset="50%" text-anchor="middle">DOBBS FERRY</textPath>
+          </text>
+          <text fill="#ffffff" font-family="Inter, Impact, sans-serif" font-weight="900" font-size="20" letter-spacing="1.5">
+            <textPath href="#rfBot_${uid}" startOffset="50%" text-anchor="middle">BASKETBALL</textPath>
+          </text>
+          <!-- Black & White Basketball Center -->
+          <circle cx="100" cy="100" r="60" fill="#090d16" stroke="#ffffff" stroke-width="4" />
+          <g stroke="#ffffff" stroke-width="3" fill="none">
+            <path d="M 46,76 Q 100,92 154,76" />
+            <path d="M 46,124 Q 100,108 154,124" />
+            <path d="M 86,42 Q 66,100 86,158" />
+            <path d="M 114,42 Q 134,100 114,158" />
+          </g>
+          <!-- Bold ROCKFISH Banner Across Center -->
+          <rect x="6" y="75" width="188" height="50" rx="8" fill="#090d16" stroke="#ffffff" stroke-width="4" />
+          <text x="100" y="111" text-anchor="middle" fill="#ffffff" font-family="Inter, Impact, sans-serif" font-weight="900" font-size="31" letter-spacing="0.5">ROCKFISH</text>
+        </svg>
+      `;
+    }
+
+    function applyScorebookIcon() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const isArdsley = bookState.activeTeam === 'ardsley_jv';
+
+      // Dark slate rounded background
+      const bg = ctx.createLinearGradient(0, 0, 512, 512);
+      bg.addColorStop(0, '#0f172a');
+      bg.addColorStop(1, '#020617');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 512, 512);
+
+      const cx = 256;
+      const cy = 256;
+      const r = 216;
+
+      if (isArdsley) {
+        // Ardsley Panthers Yellow & Royal Blue Crest
+        ctx.fillStyle = '#fef000';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#0047bb';
+        ctx.lineWidth = 14;
+        ctx.stroke();
+
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 134, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0047bb';
+        ctx.font = '900 54px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ARDSLEY', cx, 108);
+        ctx.font = '900 44px Inter, sans-serif';
+        ctx.fillText('PANTHERS', cx, 434);
+
+        // Bold Royal Blue Panther Silhouette + "JV"
+        ctx.fillStyle = '#0047bb';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 6, 106, 68, -0.08, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fef000';
+        ctx.font = '900 72px Inter, sans-serif';
+        ctx.fillText('JV BOOK', cx, cy + 30);
+      } else {
+        // Dobbs Ferry Rockfish Royal Blue, Black & White Crest
+        ctx.fillStyle = '#1e3a8a';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 10;
+        ctx.stroke();
+
+        // Black basketball center
+        ctx.fillStyle = '#090d16';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 136, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 40px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('DOBBS FERRY', cx, 102);
+        ctx.fillText('BASKETBALL', cx, 434);
+
+        // ROCKFISH Banner
+        ctx.fillStyle = '#090d16';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(34, 198, 444, 116, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 74px Inter, sans-serif';
+        ctx.fillText('ROCKFISH', cx, 282);
+      }
+
+      const url = canvas.toDataURL('image/png');
+      document.getElementById('book-touch-icon').href = url;
+      document.getElementById('book-favicon').href = url;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      document.getElementById('toast-msg').textContent = msg;
+      dot.className = `w-2 h-2 rounded-full ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyScorebookIcon();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
