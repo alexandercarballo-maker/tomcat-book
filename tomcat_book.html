@@ -435,7 +435,7 @@
 
   <!-- Official Referee & Scorer Digital Sign-Off Modal -->
   <div id="signoff-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-5 space-y-4 shadow-2xl my-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-5 space-y-4 shadow-2xl my-auto">
       <div class="flex items-center justify-between">
         <div>
           <span class="text-[10px] font-black uppercase tracking-wider text-amber-400">NFHS / NYSPHSAA Official Verification</span>
@@ -466,7 +466,7 @@
       </div>
 
       <!-- Dual Finger / Apple Pencil Signature Pads -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <!-- Referee Signature Pad -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
@@ -474,8 +474,8 @@
             <button type="button" onclick="clearSignaturePad('ref')" class="text-[11px] font-bold text-rose-400 hover:text-rose-300">Clear</button>
           </div>
           <div class="rounded-xl border-2 border-dashed border-slate-700 bg-white overflow-hidden relative">
-            <canvas id="ref-signature-canvas" class="w-full h-32 block touch-none cursor-crosshair"></canvas>
-            <div class="pointer-events-none absolute bottom-1.5 left-2.5 right-2.5 border-b border-slate-300 flex justify-between text-[8.5px] font-mono text-slate-400">
+            <canvas id="ref-signature-canvas" class="w-full h-48 block touch-none cursor-crosshair"></canvas>
+            <div class="pointer-events-none absolute bottom-2 left-3 right-3 border-b border-slate-300 flex justify-between text-[9px] font-mono text-slate-400">
               <span>X _______________________</span>
               <span>LEAD OFFICIAL</span>
             </div>
@@ -489,8 +489,8 @@
             <button type="button" onclick="clearSignaturePad('trainer')" class="text-[11px] font-bold text-rose-400 hover:text-rose-300">Clear</button>
           </div>
           <div class="rounded-xl border-2 border-dashed border-slate-700 bg-white overflow-hidden relative">
-            <canvas id="trainer-signature-canvas" class="w-full h-32 block touch-none cursor-crosshair"></canvas>
-            <div class="pointer-events-none absolute bottom-1.5 left-2.5 right-2.5 border-b border-slate-300 flex justify-between text-[8.5px] font-mono text-slate-400">
+            <canvas id="trainer-signature-canvas" class="w-full h-48 block touch-none cursor-crosshair"></canvas>
+            <div class="pointer-events-none absolute bottom-2 left-3 right-3 border-b border-slate-300 flex justify-between text-[9px] font-mono text-slate-400">
               <span>X _______________________</span>
               <span>ATHLETIC TRAINER</span>
             </div>
@@ -1937,15 +1937,15 @@ if (data.type === "game_book") {
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const logicalW = Math.max(220, Math.floor(rect.width || 240));
-      const logicalH = Math.max(120, Math.floor(rect.height || 128));
+      const logicalW = Math.max(260, Math.floor(rect.width || 300));
+      const logicalH = Math.max(180, Math.floor(rect.height || 192));
       canvas.width = Math.floor(logicalW * dpr);
       canvas.height = Math.floor(logicalH * dpr);
       pad.ctx = canvas.getContext('2d');
       pad.ctx.scale(dpr, dpr);
       pad.ctx.lineCap = 'round';
       pad.ctx.lineJoin = 'round';
-      pad.ctx.lineWidth = 2.5;
+      pad.ctx.lineWidth = 2.75;
       pad.ctx.strokeStyle = '#0f172a';
       pad.hasInk = false;
 
