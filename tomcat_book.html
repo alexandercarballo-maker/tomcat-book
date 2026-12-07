@@ -39,6 +39,25 @@
       filter: invert(1);
       cursor: pointer;
     }
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.35in;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      header, main, #toast, #settings-modal {
+        display: none !important;
+      }
+      #print-scorebook-sheet {
+        display: block !important;
+        width: 100% !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 pb-24 lg:pb-12">
@@ -323,9 +342,10 @@
 
           <!-- LIVE PLAY-BY-PLAY LOG -->
           <section class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between flex-wrap gap-1.5">
               <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Official Play-by-Play Log</span>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="printOfficialScorebookPDF()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white">Print / PDF Book</button>
                 <button onclick="copyBoxScoreText()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400">Copy Box Score</button>
                 <button onclick="syncGameToGoogleSheets()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">Push to Sheets</button>
               </div>
@@ -353,38 +373,42 @@
             <button id="bs-mode-game" onclick="setBoxScoreScope('game')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">This Game</button>
             <button id="bs-mode-season" onclick="setBoxScoreScope('season')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Season Totals</button>
             <button onclick="exportGameCSV()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300">Export CSV</button>
+            <button onclick="printOfficialScorebookPDF()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-600 hover:bg-sky-500 text-white flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Print / PDF Book
+            </button>
           </div>
         </div>
 
         <div class="overflow-x-auto rounded-xl border border-slate-800">
-          <table class="w-full text-xs font-mono text-right whitespace-nowrap">
+          <table class="w-full text-xs font-mono text-center">
             <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
               <tr>
-                <th class="text-left py-2.5 px-3 font-sans font-extrabold"># PLAYER</th>
-                <th class="py-2.5 px-2 text-white font-extrabold">PTS</th>
+                <th class="text-left py-2.5 px-3 font-sans font-extrabold">PLAYER</th>
+                <th class="py-2.5 px-2 text-emerald-400 font-extrabold">PTS</th>
                 <th class="py-2.5 px-2">FG</th>
                 <th class="py-2.5 px-2">3PT</th>
                 <th class="py-2.5 px-2">FT</th>
-                <th class="py-2.5 px-2">REB</th>
+                <th class="py-2.5 px-2 text-white">REB</th>
                 <th class="py-2.5 px-2">OREB</th>
                 <th class="py-2.5 px-2">DREB</th>
                 <th class="py-2.5 px-2">AST</th>
                 <th class="py-2.5 px-2">STL</th>
                 <th class="py-2.5 px-2">BLK</th>
                 <th class="py-2.5 px-2">TO</th>
-                <th class="py-2.5 px-2 text-rose-300">PF (T)</th>
-                <th class="py-2.5 px-3 text-amber-300">BY QTR (PTS / PF)</th>
+                <th class="py-2.5 px-2 text-rose-400">PF</th>
+                <th class="py-2.5 px-3">QTR SPLITS</th>
               </tr>
             </thead>
-            <tbody id="boxscore-tbody" class="divide-y divide-slate-800/70 bg-slate-900/50"></tbody>
-            <tfoot id="boxscore-tfoot" class="bg-slate-950 font-extrabold text-white border-t-2 border-slate-700"></tfoot>
+            <tbody id="boxscore-tbody" class="divide-y divide-slate-800/80 bg-slate-900/50"></tbody>
+            <tfoot id="boxscore-tfoot" class="bg-slate-950 border-t-2 border-slate-700 font-extrabold text-white"></tfoot>
           </table>
         </div>
       </section>
     </div>
 
     <!-- =================================================================== -->
-    <!-- TAB 3: ROSTER MANAGER (Ardsley JV & Active Opponent)                -->
+    <!-- TAB 3: ROSTER MANAGER (ARDSLEY JV & OPPONENT)                       -->
     <!-- =================================================================== -->
     <div id="tab-roster" class="hidden space-y-4">
       <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
@@ -394,11 +418,8 @@
             <p id="roster-manager-subtitle" class="text-xs text-slate-400">Edit jersey numbers and player names anytime — saved automatically for all games</p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button id="rm-side-us" onclick="setRosterManagerSide('us')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">Our Team</button>
+            <button id="rm-side-us" onclick="setRosterManagerSide('us')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950">Ardsley JV</button>
             <button id="rm-side-opp" onclick="setRosterManagerSide('opp')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Opponent</button>
-            <button onclick="switchMainTab('live')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
-              Back to Scorebook
-            </button>
           </div>
         </div>
 
@@ -450,6 +471,9 @@
       <span id="toast-msg">Saved</span>
     </div>
   </div>
+
+  <!-- Hidden Official NFHS Paper Scorebook Print Sheet -->
+  <div id="print-scorebook-sheet" class="hidden bg-white text-black font-sans"></div>
 
   <!-- Settings & Google Sheets Sync Modal -->
   <div id="settings-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
@@ -786,6 +810,9 @@
                 pointNum: ourCum,
                 jersey: ev.jersey || '?',
                 period: per,
+                shotType: ev.type,
+                ptsAdded,
+                isFirstOfPlay: i === 0,
                 isLastOfPlay: i === ptsAdded - 1
               });
             }
@@ -810,6 +837,9 @@
                 pointNum: oppCum,
                 jersey: ev.jersey || '?',
                 period: per,
+                shotType: ev.type,
+                ptsAdded,
+                isFirstOfPlay: i === 0,
                 isLastOfPlay: i === ptsAdded - 1
               });
             }
@@ -1246,44 +1276,7 @@
       const ourFoulInfo = formatFoulBadge(totals.ourActiveFouls);
       const ourFoulEl = document.getElementById('sb-our-fouls-badge');
       ourFoulEl.textContent = ourFoulInfo.text;
-      ourFoulEl.className = ourFoulInfo.hot
-        ? 'font-mono font-extrabold px-2 py-0.5 rounded bg-rose-600/30 border border-rose-500/60 text-rose-200'
-        : 'font-mono font-extrabold px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300';
-
-      const oppFoulInfo = formatFoulBadge(totals.oppActiveFouls);
-      const oppFoulEl = document.getElementById('sb-opp-fouls-badge');
-      oppFoulEl.textContent = oppFoulInfo.text;
-      oppFoulEl.className = oppFoulInfo.hot
-        ? 'font-mono font-extrabold px-2 py-0.5 rounded bg-rose-600/30 border border-rose-500/60 text-rose-200'
-        : 'font-mono font-extrabold px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300';
-
-      document.getElementById('sb-our-to-btn').textContent = `TO: ${game.ourTimeouts ?? 5}`;
-      document.getElementById('sb-opp-to-btn').textContent = `TO: ${game.oppTimeouts ?? 5}`;
-
-      // Quarter Line Score Table
-      const qBody = document.getElementById('quarter-linescore-body');
-      qBody.innerHTML = `
-        <tr class="border-b border-slate-800/60 text-yellow-300 font-bold">
-          <td class="text-left py-1 font-sans">ARDSLEY</td>
-          <td>${totals.ourQuarters.Q1}</td>
-          <td>${totals.ourQuarters.Q2}</td>
-          <td>${totals.ourQuarters.Q3}</td>
-          <td>${totals.ourQuarters.Q4}</td>
-          <td>${totals.ourQuarters.OT}</td>
-          <td class="text-white font-black">${totals.ourScore}</td>
-        </tr>
-        <tr class="text-slate-300">
-          <td class="text-left py-1 font-sans truncate max-w-[80px]">${escapeHtml(oppLabel.toUpperCase())}</td>
-          <td>${totals.oppQuarters.Q1}</td>
-          <td>${totals.oppQuarters.Q2}</td>
-          <td>${totals.oppQuarters.Q3}</td>
-          <td>${totals.oppQuarters.Q4}</td>
-          <td>${totals.oppQuarters.OT}</td>
-          <td class="text-white font-black">${totals.oppScore}</td>
-        </tr>
-      `;
-
-      // Running Score Strip ("The Book")
+      // Official Paper-Book Running Score Strip ("The Book")
       const runTitle = document.getElementById('running-score-title');
       const runStrip = document.getElementById('running-score-strip');
       const activeRun = isOppLogging ? totals.oppRunningScore : totals.ourRunningScore;
@@ -1293,13 +1286,50 @@
       let stripHtml = '';
       for (let i = 1; i <= maxSlots; i++) {
         const entry = activeRun[i - 1];
-        if (entry) {
+        const prevEntry = i > 1 ? activeRun[i - 2] : null;
+
+        // Insert official paper-book quarter-end vertical divider when period advances
+        if (entry && prevEntry && entry.period !== prevEntry.period) {
           stripHtml += `
-            <div class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold flex items-center gap-0.5" title="Pt ${i} by #${escapeHtml(entry.jersey)} (${entry.period})">
-              <span class="line-through opacity-75">${i}</span>
-              <span class="text-[9px] text-amber-300">#${escapeHtml(entry.jersey)}</span>
+            <div class="shrink-0 flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-500/20 border-x-2 border-amber-400 text-[9px] font-black text-amber-300" title="End of ${escapeHtml(prevEntry.period)} (${prevEntry.pointNum} pts)">
+              <span>END ${escapeHtml(prevEntry.period)}</span>
             </div>
           `;
+        }
+
+        if (entry) {
+          const shotLabel = entry.shotType === '3PM' || entry.shotType === 'OPP_3PM' ? '3PT'
+                          : entry.shotType === '2PM' || entry.shotType === 'OPP_2PM' ? '2PT' : 'FT';
+
+          if (entry.isLastOfPlay) {
+            // Final point of the basket/FT: diagonal slash (/) + scorer #jersey
+            const badgeStyle = shotLabel === '3PT'
+              ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
+              : shotLabel === 'FT'
+                ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
+                : 'bg-emerald-500/20 border-emerald-500/50 text-emerald-200';
+            stripHtml += `
+              <div class="shrink-0 px-1.5 py-0.5 rounded border ${badgeStyle} font-bold flex items-center gap-0.5 relative" title="Pt ${i} — #${escapeHtml(entry.jersey)} (${shotLabel}, ${entry.period})">
+                <span class="relative inline-flex items-center justify-center px-0.5 text-white font-black">
+                  <span>${i}</span>
+                  <span class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span class="w-full h-[2px] bg-rose-400 -rotate-45 rounded-full"></span>
+                  </span>
+                </span>
+                <span class="text-[9px] font-black text-amber-300">#${escapeHtml(entry.jersey)}</span>
+              </div>
+            `;
+          } else {
+            // Intermediate point(s) of a 2PT or 3PT basket: bridged/passed through without repeating #jersey
+            stripHtml += `
+              <div class="shrink-0 px-1.5 py-0.5 rounded bg-slate-900/90 border border-slate-700/70 text-slate-400 flex items-center justify-center relative" title="Passed through on #${escapeHtml(entry.jersey)}'s ${shotLabel} (${entry.period})">
+                <span class="relative inline-flex items-center justify-center px-0.5 opacity-65">
+                  <span>${i}</span>
+                  <span class="absolute left-0 right-0 top-1/2 h-[2px] bg-emerald-400/80 -translate-y-1/2"></span>
+                </span>
+              </div>
+            `;
+          }
         } else {
           stripHtml += `<span class="shrink-0 px-1.5 py-0.5 rounded bg-slate-900/70 text-slate-600">${i}</span>`;
         }
@@ -1694,6 +1724,176 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('Game CSV exported!');
+    }
+
+    function buildOfficialScorebookSheetHTML() {
+      const teamData = getActiveTeamData();
+      const game = getActiveGame();
+      const sum = computeGameSummary(game, teamData.roster);
+      const oppLabel = (game.opponent || '').trim() || 'Opponent';
+      const ruleText = (game.foulRuleMode || 'hs_qtr') === 'hs_qtr' ? 'NFHS High School (5 Fouls/Qtr)' : 'Travel/AAU (7/10 Fouls/Half)';
+
+      const renderTeamRosterTable = (teamTitle, roster, statsMap, startersList, qScores, totalScore, timeoutsLeft) => {
+        const tot = createZeroStats();
+        const rowsHtml = (roster || []).map(p => {
+          const st = statsMap[p.id] || createZeroStats();
+          tot.pts += st.pts; tot.fgm += st.fgm; tot.fga += st.fga;
+          tot.tpm += st.tpm; tot.tpa += st.tpa; tot.ftm += st.ftm; tot.fta += st.fta;
+          tot.reb += st.reb; tot.ast += st.ast; tot.stl += st.stl; tot.blk += st.blk;
+          tot.to += st.to; tot.pf += st.pf; tot.tech += st.tech;
+
+          const isStarter = (startersList || []).includes(p.id);
+          const foulBoxes = [1, 2, 3, 4, 5].map(n => {
+            const filled = st.pf >= n;
+            return `<span style="display:inline-block;width:13px;height:13px;line-height:12px;text-align:center;border:1px solid #334155;margin-right:1px;font-size:8.5px;font-weight:800;${filled ? 'background:#0f172a;color:#ffffff;' : 'color:#94a3b8;'}">${filled ? 'X' : n}</span>`;
+          }).join('');
+          const techBoxes = [1, 2].map(n => {
+            const filled = st.tech >= n;
+            return `<span style="display:inline-block;width:13px;height:13px;line-height:12px;text-align:center;border:1px solid #991b1b;margin-left:1px;font-size:8px;font-weight:800;${filled ? 'background:#991b1b;color:#ffffff;' : 'color:#991b1b;'}">T${n}</span>`;
+          }).join('');
+
+          return `
+            <tr style="border-bottom:1px solid #cbd5e1;">
+              <td style="padding:3px 4px;font-family:monospace;font-weight:800;text-align:center;border-right:1px solid #94a3b8;">${escapeHtml(p.number)}</td>
+              <td style="padding:3px 4px;text-align:center;border-right:1px solid #94a3b8;font-weight:800;">${isStarter ? '★' : ''}</td>
+              <td style="padding:3px 6px;font-weight:700;border-right:1px solid #94a3b8;white-space:nowrap;">${escapeHtml(p.name)}</td>
+              <td style="padding:2px 4px;text-align:center;border-right:1px solid #94a3b8;white-space:nowrap;">${foulBoxes}${techBoxes}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.byQuarter.Q1.pts || ''}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.byQuarter.Q2.pts || ''}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.byQuarter.Q3.pts || ''}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.byQuarter.Q4.pts || ''}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #94a3b8;">${st.byQuarter.OT.pts || ''}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.fgm}-${st.fga}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.tpm}-${st.tpa}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #94a3b8;">${st.ftm}-${st.fta}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.reb}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.ast}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.stl}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #cbd5e1;">${st.blk}</td>
+              <td style="padding:3px 4px;text-align:center;font-family:monospace;border-right:1px solid #94a3b8;">${st.to}</td>
+              <td style="padding:3px 5px;text-align:center;font-family:monospace;font-weight:900;background:#f8fafc;">${st.pts}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div style="border:2px solid #0f172a;margin-bottom:10px;">
+            <div style="background:#0f172a;color:#ffffff;padding:4px 8px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;">
+              <span>${escapeHtml(teamTitle)}</span>
+              <span>TIMEOUTS REMAINING: ${timeoutsLeft} / 5 &nbsp;|&nbsp; TOTAL SCORE: ${totalScore}</span>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:9.5px;">
+              <thead>
+                <tr style="background:#e2e8f0;border-bottom:1.5px solid #0f172a;font-weight:800;">
+                  <th style="padding:3px 4px;border-right:1px solid #94a3b8;width:28px;">#</th>
+                  <th style="padding:3px 4px;border-right:1px solid #94a3b8;width:22px;">IN</th>
+                  <th style="padding:3px 6px;text-align:left;border-right:1px solid #94a3b8;">PLAYER NAME</th>
+                  <th style="padding:3px 4px;border-right:1px solid #94a3b8;width:118px;">PERSONAL / TECH FOULS</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:24px;">Q1</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:24px;">Q2</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:24px;">Q3</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:24px;">Q4</th>
+                  <th style="padding:3px 4px;border-right:1px solid #94a3b8;width:24px;">OT</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:38px;">FG</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:36px;">3PT</th>
+                  <th style="padding:3px 4px;border-right:1px solid #94a3b8;width:38px;">FT</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:28px;">REB</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:28px;">AST</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:28px;">STL</th>
+                  <th style="padding:3px 4px;border-right:1px solid #cbd5e1;width:28px;">BLK</th>
+                  <th style="padding:3px 4px;border-right:1px solid #94a3b8;width:28px;">TO</th>
+                  <th style="padding:3px 5px;width:34px;">PTS</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr style="background:#f1f5f9;border-top:1.5px solid #0f172a;font-weight:900;font-family:monospace;">
+                  <td colspan="4" style="padding:4px 6px;font-family:sans-serif;text-align:right;border-right:1px solid #94a3b8;">TEAM TOTALS</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${qScores.Q1}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${qScores.Q2}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${qScores.Q3}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${qScores.Q4}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #94a3b8;">${qScores.OT}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${tot.fgm}-${tot.fga}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${tot.tpm}-${tot.tpa}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #94a3b8;">${tot.ftm}-${tot.fta}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${tot.reb}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${tot.ast}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${tot.stl}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #cbd5e1;">${tot.blk}</td>
+                  <td style="padding:4px;text-align:center;border-right:1px solid #94a3b8;">${tot.to}</td>
+                  <td style="padding:4px;text-align:center;font-size:11px;">${totalScore}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+      };
+
+      const renderVerticalRunningColumn = (title, runArr, maxPts) => {
+        const slots = Math.max(60, maxPts);
+        let cells = '';
+        for (let i = 1; i <= slots; i++) {
+          const entry = runArr[i - 1];
+          const prevEntry = i > 1 ? runArr[i - 2] : null;
+          const qDivider = entry && prevEntry && entry.period !== prevEntry.period
+            ? `border-top:2.5px solid #0f172a;`
+            : `border-top:1px solid #cbd5e1;`;
+
+          let content = `<span style="color:#94a3b8;">${i}</span>`;
+          if (entry) {
+            if (entry.isLastOfPlay) {
+              content = `<span style="font-weight:900;text-decoration:line-through;">${i}</span> <span style="font-weight:800;">#${escapeHtml(entry.jersey)}</span>`;
+            } else {
+              content = `<span style="color:#64748b;text-decoration:line-through;">${i}</span>`;
+            }
+          }
+          cells += `<div style="padding:1.5px 4px;font-family:monospace;font-size:8.5px;display:flex;justify-content:space-between;${qDivider}">${content}</div>`;
+        }
+        return `
+          <div style="border:1.5px solid #0f172a;flex:1;">
+            <div style="background:#e2e8f0;padding:3px 5px;font-size:9px;font-weight:900;text-align:center;border-bottom:1.5px solid #0f172a;">${escapeHtml(title)}</div>
+            <div>${cells}</div>
+          </div>
+        `;
+      };
+
+      const maxScore = Math.max(sum.ourScore, sum.oppScore, 50);
+
+      return `
+        <div style="border:2.5px solid #0f172a;padding:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;background:#f8fafc;">
+          <div>
+            <div style="font-size:15px;font-weight:900;letter-spacing:0.5px;">OFFICIAL BASKETBALL SCOREBOOK — ARDSLEY JV PANTHERS</div>
+            <div style="font-size:10px;color:#334155;margin-top:2px;">
+              <strong>DATE:</strong> ${escapeHtml(game.date || getTodayISO())} &nbsp;&bull;&nbsp;
+              <strong>OPPONENT:</strong> ${escapeHtml(oppLabel)} &nbsp;&bull;&nbsp;
+              <strong>RULES:</strong> ${escapeHtml(ruleText)}
+            </div>
+          </div>
+          <div style="text-align:right;font-family:monospace;">
+            <div style="font-size:16px;font-weight:900;">ARDSLEY JV ${sum.ourScore} — ${escapeHtml(oppLabel.toUpperCase())} ${sum.oppScore}</div>
+            <div style="font-size:9.5px;color:#334155;">Q1: ${sum.ourQuarters.Q1}-${sum.oppQuarters.Q1} | Q2: ${sum.ourQuarters.Q2}-${sum.oppQuarters.Q2} | Q3: ${sum.ourQuarters.Q3}-${sum.oppQuarters.Q3} | Q4: ${sum.ourQuarters.Q4}-${sum.oppQuarters.Q4} | OT: ${sum.ourQuarters.OT}-${sum.oppQuarters.OT}</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          <div style="flex:1;">
+            ${renderTeamRosterTable('HOME / VISITOR: ARDSLEY JV PANTHERS', teamData.roster, sum.playerStats, game.starters, sum.ourQuarters, sum.ourScore, game.ourTimeouts)}
+            ${renderTeamRosterTable(`OPPONENT: ${oppLabel.toUpperCase()}`, game.oppRoster, sum.oppPlayerStats, game.oppStarters, sum.oppQuarters, sum.oppScore, game.oppTimeouts)}
+          </div>
+          <div style="width:170px;display:flex;gap:4px;shrink:0;">
+            ${renderVerticalRunningColumn('ARDSLEY', sum.ourRunningScore, maxScore)}
+            ${renderVerticalRunningColumn('OPP', sum.oppRunningScore, maxScore)}
+          </div>
+        </div>
+      `;
+    }
+
+    function printOfficialScorebookPDF() {
+      const sheet = document.getElementById('print-scorebook-sheet');
+      if (!sheet) return;
+      sheet.innerHTML = buildOfficialScorebookSheetHTML();
+      window.print();
     }
 
     async function syncGameToGoogleSheets() {
