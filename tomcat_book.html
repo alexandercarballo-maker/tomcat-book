@@ -315,6 +315,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Play-by-Play Log</span>
               <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="openSignOffModal()" id="ref-signoff-btn" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-[11px] font-bold">Ref Sign-Off</button>
                 <button onclick="printOfficialScorebookPDF()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[11px] font-bold">Print / PDF Book</button>
                 <button onclick="copyBoxScoreText()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Copy Box Score</button>
                 <button onclick="syncGameToGoogleSheets()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">Push to Sheets</button>
@@ -342,6 +343,7 @@
             <span class="text-slate-700 mx-0.5">|</span>
             <button id="bs-mode-game" onclick="setBoxScoreScope('game')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold">This Game</button>
             <button id="bs-mode-season" onclick="setBoxScoreScope('season')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold">Season Totals</button>
+            <button onclick="openSignOffModal()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-extrabold">Ref Sign-Off</button>
             <button onclick="printOfficialScorebookPDF()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold">Print / PDF Book</button>
             <button onclick="exportGameCSV()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold">Export CSV</button>
           </div>
@@ -428,6 +430,83 @@
     <div class="px-4 py-2.5 rounded-full bg-slate-800 border border-slate-700 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
       <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
       <span id="toast-msg">Saved</span>
+    </div>
+  </div>
+
+  <!-- Official Referee & Scorer Digital Sign-Off Modal -->
+  <div id="signoff-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-5 space-y-4 shadow-2xl my-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-400">NFHS / NYSPHSAA Official Verification</span>
+          <h3 class="text-base font-extrabold text-white">End-of-Game Referee &amp; Athletic Trainer Sign-Off</h3>
+        </div>
+        <button onclick="closeSignOffModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Final Score Verification Banner -->
+      <div id="signoff-score-banner" class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between"></div>
+
+      <!-- Scorer, Referee & Athletic Trainer Name Inputs -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div>
+          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Official Scorer Name</label>
+          <input type="text" id="signoff-scorer-input" placeholder="Scorer Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Referee / Lead Official Name</label>
+          <input type="text" id="signoff-ref-name-input" placeholder="Referee Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Athletic Trainer Name</label>
+          <input type="text" id="signoff-trainer-name-input" placeholder="Type Trainer Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
+        </div>
+      </div>
+
+      <!-- Dual Finger / Apple Pencil Signature Pads -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Referee Signature Pad -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Referee Signature</label>
+            <button type="button" onclick="clearSignaturePad('ref')" class="text-[11px] font-bold text-rose-400 hover:text-rose-300">Clear</button>
+          </div>
+          <div class="rounded-xl border-2 border-dashed border-slate-700 bg-white overflow-hidden relative">
+            <canvas id="ref-signature-canvas" class="w-full h-32 block touch-none cursor-crosshair"></canvas>
+            <div class="pointer-events-none absolute bottom-1.5 left-2.5 right-2.5 border-b border-slate-300 flex justify-between text-[8.5px] font-mono text-slate-400">
+              <span>X _______________________</span>
+              <span>LEAD OFFICIAL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Athletic Trainer Signature Pad -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Athletic Trainer Signature</label>
+            <button type="button" onclick="clearSignaturePad('trainer')" class="text-[11px] font-bold text-rose-400 hover:text-rose-300">Clear</button>
+          </div>
+          <div class="rounded-xl border-2 border-dashed border-slate-700 bg-white overflow-hidden relative">
+            <canvas id="trainer-signature-canvas" class="w-full h-32 block touch-none cursor-crosshair"></canvas>
+            <div class="pointer-events-none absolute bottom-1.5 left-2.5 right-2.5 border-b border-slate-300 flex justify-between text-[8.5px] font-mono text-slate-400">
+              <span>X _______________________</span>
+              <span>ATHLETIC TRAINER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="signoff-timestamp-note" class="text-[11px] text-emerald-400 font-semibold hidden"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button type="button" onclick="printOfficialScorebookPDF()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold">Preview / Save PDF</button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeSignOffModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancel</button>
+          <button type="button" onclick="saveRefSignOff()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Confirm &amp; Save Sign-Off</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -544,6 +623,14 @@ if (data.type === "game_book") {
         oppRoster: createDefaultOppRoster(),
         selectedPlayerId: defaultSelectedPlayerId || '',
         selectedOppPlayerId: 'opp_1',
+        signOff: {
+          scorerName: '',
+          refereeName: '',
+          refSignatureDataUrl: '',
+          trainerName: '',
+          trainerSignatureDataUrl: '',
+          signedAt: ''
+        },
         events: []
       };
     }
@@ -622,6 +709,9 @@ if (data.type === "game_book") {
       }
       if (!game.oppTimeoutLog || !Array.isArray(game.oppTimeoutLog.full) || !Array.isArray(game.oppTimeoutLog.thirty)) {
         game.oppTimeoutLog = { full: [null, null, null], thirty: [null, null] };
+      }
+      if (!game.signOff) {
+        game.signOff = { scorerName: '', refereeName: '', refSignatureDataUrl: '', trainerName: '', trainerSignatureDataUrl: '', signedAt: '' };
       }
       return game;
     }
@@ -1369,6 +1459,23 @@ if (data.type === "game_book") {
       }
 
       // Render Play-by-Play List (newest first) with individual remove button
+      const signBtn = document.getElementById('ref-signoff-btn');
+      if (signBtn) {
+        const hasRef = !!(game.signOff && game.signOff.refSignatureDataUrl);
+        const hasTrainer = !!(game.signOff && game.signOff.trainerSignatureDataUrl);
+        const isSigned = hasRef || hasTrainer;
+        signBtn.textContent = (hasRef && hasTrainer)
+          ? '✓ Ref & Trainer Signed'
+          : hasRef
+          ? '✓ Ref Signed'
+          : hasTrainer
+          ? '✓ Trainer Signed'
+          : 'Ref / Trainer Sign-Off';
+        signBtn.className = isSigned
+          ? 'px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold'
+          : 'px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-[11px] font-bold';
+      }
+
       const pbpList = document.getElementById('play-by-play-list');
       if (!game.events || game.events.length === 0) {
         pbpList.innerHTML = `<div class="text-slate-500 py-3 text-center">No plays logged yet. Tap any stat button above to start the book.</div>`;
@@ -1630,6 +1737,13 @@ if (data.type === "game_book") {
     }
 
     function buildOfficialScorebookSheetHTML() {
+      const teamData = getActiveTeamData();
+      const game = getActiveGame();
+      const sum = computeGameSummary(game, teamData.roster);
+      const oppLabel = (game.opponent || '').trim() || 'Opponent';
+      const ruleText = game.foulRuleMode === 'aau_half' ? 'Travel/AAU (7/10 Half)' : 'HS NFHS (5 Fouls/Qtr)';
+      const signOff = game.signOff || {};
+
       const renderTeamRosterTable = (teamTitle, roster, statsMap, startersList, qScores, totalScore, timeoutLog) => {
         const tot = createZeroStats();
         const renderPdfTimeoutBoxes = (arr, label) => {
@@ -1777,12 +1891,28 @@ if (data.type === "game_book") {
             <div style="font-size:16px;font-weight:900;">ARDSLEY JV ${sum.ourScore} — ${escapeHtml(oppLabel.toUpperCase())} ${sum.oppScore}</div>
             <div style="font-size:9.5px;color:#334155;">Q1: ${sum.ourQuarters.Q1}-${sum.oppQuarters.Q1} | Q2: ${sum.ourQuarters.Q2}-${sum.oppQuarters.Q2} | Q3: ${sum.ourQuarters.Q3}-${sum.oppQuarters.Q3} | Q4: ${sum.ourQuarters.Q4}-${sum.oppQuarters.Q4} | OT: ${sum.ourQuarters.OT}-${sum.oppQuarters.OT}</div>
           </div>
-        </div>
-
-        <div style="display:flex;gap:10px;align-items:flex-start;">
-          <div style="flex:1;">
-            ${renderTeamRosterTable('HOME / VISITOR: ARDSLEY JV PANTHERS', teamData.roster, sum.playerStats, game.starters, sum.ourQuarters, sum.ourScore, game.ourTimeoutLog)}
-            ${renderTeamRosterTable(`OPPONENT: ${oppLabel.toUpperCase()}`, game.oppRoster, sum.oppPlayerStats, game.oppStarters, sum.oppQuarters, sum.oppScore, game.oppTimeoutLog)}
+            <div style="border:2px solid #0f172a;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f8fafc;font-size:9.5px;">
+              <div style="flex:0.85;">
+                <div style="font-weight:900;color:#0f172a;">OFFICIAL SCORER:</div>
+                <div style="border-bottom:1px solid #334155;padding:4px 0 2px;font-weight:700;min-height:24px;">${escapeHtml(signOff.scorerName || '')}</div>
+              </div>
+              <div style="flex:1.15;">
+                <div style="font-weight:900;color:#0f172a;">REFEREE SIGNATURE: ${signOff.refereeName ? `(${escapeHtml(signOff.refereeName)})` : ''}</div>
+                <div style="border-bottom:1px solid #334155;min-height:28px;display:flex;align-items:center;">
+                  ${signOff.refSignatureDataUrl ? `<img src="${signOff.refSignatureDataUrl}" alt="Referee Signature" style="height:26px;max-width:180px;object-fit:contain;" />` : ''}
+                </div>
+              </div>
+              <div style="flex:1.15;">
+                <div style="font-weight:900;color:#0f172a;">ATHLETIC TRAINER: ${signOff.trainerName ? `(${escapeHtml(signOff.trainerName)})` : ''}</div>
+                <div style="border-bottom:1px solid #334155;min-height:28px;display:flex;align-items:center;">
+                  ${signOff.trainerSignatureDataUrl ? `<img src="${signOff.trainerSignatureDataUrl}" alt="Athletic Trainer Signature" style="height:26px;max-width:180px;object-fit:contain;" />` : ''}
+                </div>
+              </div>
+              <div style="text-align:right;font-family:monospace;font-size:8.5px;color:#334155;">
+                <div><strong>STATUS:</strong> ${(signOff.refSignatureDataUrl || signOff.trainerSignatureDataUrl) ? 'VERIFIED' : 'PENDING'}</div>
+                ${signOff.signedAt ? `<div>${escapeHtml(signOff.signedAt)}</div>` : ''}
+              </div>
+            </div>
           </div>
           <div style="width:170px;display:flex;gap:4px;shrink:0;">
             ${renderVerticalRunningColumn('ARDSLEY', sum.ourRunningScore, maxScore)}
@@ -1790,6 +1920,166 @@ if (data.type === "game_book") {
           </div>
         </div>
       `;
+    }
+
+    // =========================================================================
+    // 6B. DIGITAL REFEREE & ATHLETIC TRAINER SIGNATURE PAD HANDLERS
+    // =========================================================================
+    const sigPads = {
+      ref: { canvasId: 'ref-signature-canvas', ctx: null, drawing: false, hasInk: false, dataKey: 'refSignatureDataUrl' },
+      trainer: { canvasId: 'trainer-signature-canvas', ctx: null, drawing: false, hasInk: false, dataKey: 'trainerSignatureDataUrl' }
+    };
+
+    function initSingleSignaturePad(padKey) {
+      const pad = sigPads[padKey];
+      if (!pad) return;
+      const canvas = document.getElementById(pad.canvasId);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const logicalW = Math.max(220, Math.floor(rect.width || 240));
+      const logicalH = Math.max(120, Math.floor(rect.height || 128));
+      canvas.width = Math.floor(logicalW * dpr);
+      canvas.height = Math.floor(logicalH * dpr);
+      pad.ctx = canvas.getContext('2d');
+      pad.ctx.scale(dpr, dpr);
+      pad.ctx.lineCap = 'round';
+      pad.ctx.lineJoin = 'round';
+      pad.ctx.lineWidth = 2.5;
+      pad.ctx.strokeStyle = '#0f172a';
+      pad.hasInk = false;
+
+      const game = getActiveGame();
+      const savedUrl = game.signOff && game.signOff[pad.dataKey];
+      if (savedUrl) {
+        const img = new Image();
+        img.onload = () => {
+          pad.ctx.drawImage(img, 0, 0, logicalW, logicalH);
+          pad.hasInk = true;
+        };
+        img.src = savedUrl;
+      }
+
+      if (canvas.dataset.bound === '1') return;
+      canvas.dataset.bound = '1';
+
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      };
+
+      const startDraw = (e) => {
+        e.preventDefault();
+        pad.drawing = true;
+        const pos = getPos(e);
+        pad.ctx.beginPath();
+        pad.ctx.moveTo(pos.x, pos.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!pad.drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        pad.ctx.lineTo(pos.x, pos.y);
+        pad.ctx.stroke();
+        pad.hasInk = true;
+      };
+
+      const endDraw = () => {
+        pad.drawing = false;
+      };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function initSignatureCanvas() {
+      initSingleSignaturePad('ref');
+      initSingleSignaturePad('trainer');
+    }
+
+    function clearSignaturePad(padKey) {
+      const pad = sigPads[padKey];
+      if (!pad) return;
+      const canvas = document.getElementById(pad.canvasId);
+      if (!canvas || !pad.ctx) return;
+      const rect = canvas.getBoundingClientRect();
+      pad.ctx.clearRect(0, 0, rect.width || 600, rect.height || 200);
+      pad.hasInk = false;
+    }
+
+    function openSignOffModal() {
+      const teamData = getActiveTeamData();
+      const game = getActiveGame();
+      const sum = computeGameSummary(game, teamData.roster);
+      const oppLabel = (game.opponent || '').trim() || 'Opponent';
+
+      document.getElementById('signoff-score-banner').innerHTML = `
+        <div>
+          <div class="text-[10px] font-bold uppercase text-slate-400">Final Game Score</div>
+          <div class="text-sm sm:text-base font-black text-white">Ardsley JV ${sum.ourScore} — ${escapeHtml(oppLabel)} ${sum.oppScore}</div>
+        </div>
+        <div class="text-right font-mono text-xs text-amber-300 font-bold">${escapeHtml(game.date || getTodayISO())}</div>
+      `;
+
+      document.getElementById('signoff-scorer-input').value = (game.signOff && game.signOff.scorerName) || '';
+      document.getElementById('signoff-ref-name-input').value = (game.signOff && game.signOff.refereeName) || '';
+      document.getElementById('signoff-trainer-name-input').value = (game.signOff && game.signOff.trainerName) || '';
+
+      const noteEl = document.getElementById('signoff-timestamp-note');
+      if (game.signOff && game.signOff.signedAt) {
+        noteEl.textContent = `✓ Signed & verified on ${game.signOff.signedAt}`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('signoff-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => initSignatureCanvas());
+    }
+
+    function closeSignOffModal() {
+      const modal = document.getElementById('signoff-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveRefSignOff() {
+      const game = getActiveGame();
+      const refCanvas = document.getElementById('ref-signature-canvas');
+      const trainerCanvas = document.getElementById('trainer-signature-canvas');
+      const scorerName = (document.getElementById('signoff-scorer-input').value || '').trim();
+      const refereeName = (document.getElementById('signoff-ref-name-input').value || '').trim();
+      const trainerName = (document.getElementById('signoff-trainer-name-input').value || '').trim();
+
+      const nowStr = new Date().toLocaleString('en-US', {
+        month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
+      });
+
+      const anySigned = sigPads.ref.hasInk || sigPads.trainer.hasInk;
+
+      game.signOff = {
+        scorerName,
+        refereeName,
+        refSignatureDataUrl: sigPads.ref.hasInk && refCanvas ? refCanvas.toDataURL('image/png') : '',
+        trainerName,
+        trainerSignatureDataUrl: sigPads.trainer.hasInk && trainerCanvas ? trainerCanvas.toDataURL('image/png') : '',
+        signedAt: anySigned ? ((game.signOff && game.signOff.signedAt) || nowStr) : ''
+      };
+
+      saveBookState();
+      closeSignOffModal();
+      renderLiveWorkspace();
+      showToast(anySigned ? 'Official sign-off saved to game book!' : 'Sign-off names updated');
     }
 
     function printOfficialScorebookPDF() {
