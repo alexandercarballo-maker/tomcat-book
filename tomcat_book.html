@@ -1351,7 +1351,7 @@
       // Render player buttons
       const grid = document.getElementById('live-player-grid');
       if (roster.length === 0) {
-        grid.innerHTML = `<div class="col-span-2 text-center py-6 text-xs text-slate-500">No players listed yet. Add a jersey # above!</div>`;
+        grid.innerHTML = `<div class="col-span-2 text-center py-6 text-xs text-slate-500">No players listed yet. Edit roster to add players!</div>`;
       } else {
         grid.innerHTML = roster.map(p => {
           const st = statsMap[p.id] || createZeroStats();
@@ -1360,24 +1360,33 @@
           const fouledOut = st.pf >= 5 || st.tech >= 2;
 
           let btnClass = 'bg-slate-950/90 hover:bg-slate-800 border border-slate-800 text-slate-200';
+          let badgeClass = 'bg-slate-900 border border-slate-700/80 text-white';
           if (isSelected) {
             btnClass = isOpp
               ? 'bg-sky-500/20 border-2 border-sky-400 text-white shadow-md'
               : 'bg-amber-500/20 border-2 border-amber-400 text-white shadow-md';
+            badgeClass = isOpp
+              ? 'bg-sky-400 text-slate-950 font-black'
+              : 'bg-amber-400 text-slate-950 font-black';
           } else if (fouledOut) {
             btnClass = 'bg-rose-950/40 border border-rose-800/60 text-rose-300 opacity-75';
+            badgeClass = 'bg-rose-950 border border-rose-700/60 text-rose-200';
           }
 
           return `
-            <button onclick="selectPlayer('${p.id}')" class="p-2.5 rounded-xl text-left transition flex items-center justify-between gap-2 ${btnClass}">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1">
-                  <span class="font-mono font-black text-xs ${isSelected ? (isOpp ? 'text-sky-300' : 'text-amber-300') : 'text-slate-400'}">#${escapeHtml(p.number)}</span>
-                  ${isStarter ? '<span class="text-[10px] text-amber-400" title="Starter">★</span>' : ''}
-                  <span class="text-xs font-extrabold truncate">${escapeHtml(p.name)}</span>
+            <button onclick="selectPlayer('${p.id}')" class="p-2 rounded-xl text-left transition flex items-center justify-between gap-2.5 ${btnClass}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-mono font-black text-lg sm:text-xl tracking-tighter shrink-0 ${badgeClass}">
+                  ${escapeHtml(p.number)}
                 </div>
-                <div class="text-[10px] font-mono text-slate-400 mt-0.5">
-                  ${st.pts}p • ${st.reb}r • ${st.pf}f
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1">
+                    ${isStarter ? '<span class="text-[11px] text-amber-400 shrink-0" title="Starter">★</span>' : ''}
+                    <span class="text-xs sm:text-sm font-extrabold truncate">${escapeHtml(p.name)}</span>
+                  </div>
+                  <div class="text-[10px] font-mono text-slate-400 mt-0.5">
+                    ${st.pts}p • ${st.reb}r • ${st.pf}f
+                  </div>
                 </div>
               </div>
               ${fouledOut ? '<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-rose-600 text-white shrink-0">OUT</span>' : ''}
