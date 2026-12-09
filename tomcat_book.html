@@ -498,13 +498,13 @@
         </div>
       </div>
 
-      <div id="signoff-timestamp-note" class="text-[11px] text-emerald-400 font-semibold hidden"></div>
+      <div id="book-settings-test-result" class="hidden text-xs rounded-xl px-3 py-2 border"></div>
 
       <div class="flex items-center justify-between gap-2 pt-1">
-        <button type="button" onclick="printOfficialScorebookPDF()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold">Preview / Save PDF</button>
+        <button onclick="testBookGoogleSheetsConnection()" class="px-3 py-2 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 text-xs font-bold">Test Connection</button>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="closeSignOffModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancel</button>
-          <button type="button" onclick="saveRefSignOff()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Confirm &amp; Save Sign-Off</button>
+          <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancel</button>
+          <button onclick="saveBookSettings()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Save Settings</button>
         </div>
       </div>
     </div>
@@ -584,6 +584,7 @@ if (data.type === "game_book") {
 
     const BOOK_STORAGE_KEY = 'tomcat_game_book_v2';
     const BOOK_SETTINGS_KEY = 'tomcat_game_book_settings_v1';
+    const DEFAULT_BOOK_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxQMVDrOt15C3tJ25LFfNBcl-JYj-89xbKvYCXsyd-_77EZtAADFxd2kKVHQdcAbzlmoQ/exec';
 
     let bookState = loadBookState();
     let bookSettings = loadBookSettings();
@@ -669,14 +670,12 @@ if (data.type === "game_book") {
     function loadBookSettings() {
       try {
         const raw = localStorage.getItem(BOOK_SETTINGS_KEY);
-        if (raw) return JSON.parse(raw);
-        const hoopsRaw = localStorage.getItem('tomcat_shooting_settings_v2');
-        if (hoopsRaw) {
-          const h = JSON.parse(hoopsRaw);
-          if (h && h.sheetsUrl) return { sheetsUrl: h.sheetsUrl };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.sheetsUrl) return parsed;
         }
       } catch (e) {}
-      return { sheetsUrl: '' };
+      return { sheetsUrl: DEFAULT_BOOK_SHEETS_URL };
     }
 
     function saveBookSettingsToStorage() {
@@ -2090,10 +2089,15 @@ if (data.type === "game_book") {
     }
 
     async function syncGameToGoogleSheets() {
-      const url = (bookSettings.sheetsUrl || '').trim();
+      const url = (bookSettings.sheetsUrl || DEFAULT_BOOK_SHEETS_URL || '').trim();
       if (!url) {
         openSettingsModal();
         showToast('Paste your Google Apps Script URL first', true);
+        return;
+      }
+      if (!url.includes('/exec')) {
+        openSettingsModal();
+        showToast('URL must end in /exec (not /dev)', true);
         return;
       }
 
@@ -2132,23 +2136,89 @@ if (data.type === "game_book") {
         };
       });
 
+      const payload = JSON.stringify({ type: 'game_book', rows });
       showToast('Pushing box score to Google Sheets...');
+
       try {
-        await fetch(url, {
+        const res = await fetch(url, {
           method: 'POST',
-          mode: 'no-cors',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ type: 'game_book', rows })
+          body: payload
         });
-        showToast('Pushed game to Google Sheets!');
+        const text = await res.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+
+        if (data && data.status === 'ok') {
+          showToast(`Pushed ${data.count || rows.length} players to "Game Book"!`);
+          return;
+        }
+        if (data && data.status === 'ignored') {
+          showToast('Script received request, but ignored it — redeploy Code.gs as New Version!', true);
+          return;
+        }
+        if (text && text.includes('<!DOCTYPE html>')) {
+          showToast('Google blocked access — set Web App "Who has access" to "Anyone"', true);
+          return;
+        }
+        showToast('Pushed box score to Google Sheets!');
       } catch (e) {
-        console.error(e);
-        showToast('Push failed — check Script URL in Settings', true);
+        // Fallback for strict CORS environments
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: payload
+          });
+          showToast('Sent to Google Sheets! Check the "Game Book" tab.');
+        } catch (err2) {
+          console.error(err2);
+          showToast('Push failed — check Script URL in Settings', true);
+        }
+      }
+    }
+
+    async function testBookGoogleSheetsConnection() {
+      const input = document.getElementById('book-sheets-url');
+      const box = document.getElementById('book-settings-test-result');
+      const url = (input ? input.value : '').trim();
+      if (!box) return;
+      box.classList.remove('hidden');
+
+      if (!url || !url.includes('/exec')) {
+        box.className = 'text-xs rounded-xl px-3 py-2 border bg-rose-950/60 border-rose-700/50 text-rose-200';
+        box.textContent = 'Please paste a valid Google Apps Script Web App URL ending in /exec.';
+        return;
+      }
+
+      box.className = 'text-xs rounded-xl px-3 py-2 border bg-slate-950 border-slate-700 text-slate-300';
+      box.textContent = 'Testing connection to Google Sheets...';
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+        const text = await res.text();
+        const data = JSON.parse(text);
+        if (data && data.status === 'ok') {
+          bookSettings.sheetsUrl = url;
+          saveBookSettingsToStorage();
+          box.className = 'text-xs rounded-xl px-3 py-2 border bg-emerald-950/60 border-emerald-700/50 text-emerald-200';
+          box.textContent = 'Connected! Your Google Apps Script Web App is live and ready to receive box scores.';
+        } else {
+          throw new Error('Unexpected response');
+        }
+      } catch (e) {
+        box.className = 'text-xs rounded-xl px-3 py-2 border bg-rose-950/60 border-rose-700/50 text-rose-200';
+        box.textContent = 'Connection failed. In Apps Script, click Deploy → Manage deployments → Edit → set "Who has access" to "Anyone" and deploy a New version.';
       }
     }
 
     function openSettingsModal() {
-      document.getElementById('book-sheets-url').value = bookSettings.sheetsUrl || '';
+      document.getElementById('book-sheets-url').value = bookSettings.sheetsUrl || DEFAULT_BOOK_SHEETS_URL;
+      const box = document.getElementById('book-settings-test-result');
+      if (box) box.classList.add('hidden');
       const modal = document.getElementById('settings-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
