@@ -351,23 +351,23 @@
         </div>
 
         <div class="overflow-x-auto border border-slate-800 rounded-xl">
-          <table class="w-full text-xs font-mono text-right whitespace-nowrap">
+          <table class="w-full text-sm sm:text-base font-mono text-right whitespace-nowrap">
             <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
               <tr>
-                <th class="text-left py-2.5 px-3 font-sans font-extrabold">PLAYER</th>
-                <th class="py-2.5 px-2 text-emerald-400">PTS</th>
-                <th class="py-2.5 px-2">FG</th>
-                <th class="py-2.5 px-2">3PT</th>
-                <th class="py-2.5 px-2">FT</th>
-                <th class="py-2.5 px-2">REB</th>
-                <th class="py-2.5 px-2">OREB</th>
-                <th class="py-2.5 px-2">DREB</th>
-                <th class="py-2.5 px-2">AST</th>
-                <th class="py-2.5 px-2">STL</th>
-                <th class="py-2.5 px-2">BLK</th>
-                <th class="py-2.5 px-2">TO</th>
-                <th class="py-2.5 px-2 text-rose-400">PF</th>
-                <th class="py-2.5 px-3 text-slate-400">QTR SPLITS</th>
+                <th class="text-left py-3 px-3 font-sans font-extrabold">PLAYER</th>
+                <th class="py-3 px-2.5 text-emerald-400">PTS</th>
+                <th class="py-3 px-2.5">FG</th>
+                <th class="py-3 px-2.5">3PT</th>
+                <th class="py-3 px-2.5">FT</th>
+                <th class="py-3 px-2.5">REB</th>
+                <th class="py-3 px-2.5">OREB</th>
+                <th class="py-3 px-2.5">DREB</th>
+                <th class="py-3 px-2.5">AST</th>
+                <th class="py-3 px-2.5">STL</th>
+                <th class="py-3 px-2.5">BLK</th>
+                <th class="py-3 px-2.5">TO</th>
+                <th class="py-3 px-2.5 text-rose-400">PF</th>
+                <th class="py-3 px-3 text-slate-400">QTR SPLITS</th>
               </tr>
             </thead>
             <tbody id="boxscore-tbody" class="divide-y divide-slate-800/80 bg-slate-900/60"></tbody>
@@ -1610,44 +1610,44 @@ if (data.type === "game_book") {
 
         return `
           <tr class="hover:bg-slate-800/40">
-            <td class="text-left py-2 px-3 font-sans font-bold text-white">
+            <td class="text-left py-2.5 px-3 font-sans font-bold text-white">
               <span class="font-mono text-amber-400 mr-1">#${escapeHtml(p.number)}</span>
               ${isStarter ? '<span class="text-amber-400 mr-0.5">★</span>' : ''}
               ${escapeHtml(p.name)}
             </td>
-            <td class="py-2 px-2 font-black text-emerald-400">${st.pts}</td>
-            <td class="py-2 px-2">${st.fgm}-${st.fga}</td>
-            <td class="py-2 px-2">${st.tpm}-${st.tpa}</td>
-            <td class="py-2 px-2">${st.ftm}-${st.fta}</td>
-            <td class="py-2 px-2 font-bold text-white">${st.reb}</td>
-            <td class="py-2 px-2 text-slate-400">${st.oreb}</td>
-            <td class="py-2 px-2 text-slate-400">${st.dreb}</td>
-            <td class="py-2 px-2">${st.ast}</td>
-            <td class="py-2 px-2">${st.stl}</td>
-            <td class="py-2 px-2">${st.blk}</td>
-            <td class="py-2 px-2">${st.to}</td>
-            <td class="py-2 px-2 text-rose-300 font-bold">${st.pf}${st.tech ? ` (${st.tech}T)` : ''}</td>
-            <td class="py-2 px-3 text-[11px] text-slate-300">${qBreakdown}</td>
+            <td class="py-2.5 px-2.5 font-black text-emerald-400">${st.pts}</td>
+            <td class="py-2.5 px-2.5">${st.fgm}-${st.fga}</td>
+            <td class="py-2.5 px-2.5">${st.tpm}-${st.tpa}</td>
+            <td class="py-2.5 px-2.5">${st.ftm}-${st.fta}</td>
+            <td class="py-2.5 px-2.5 font-bold text-white">${st.reb}</td>
+            <td class="py-2.5 px-2.5 text-slate-400">${st.oreb}</td>
+            <td class="py-2.5 px-2.5 text-slate-400">${st.dreb}</td>
+            <td class="py-2.5 px-2.5">${st.ast}</td>
+            <td class="py-2.5 px-2.5">${st.stl}</td>
+            <td class="py-2.5 px-2.5">${st.blk}</td>
+            <td class="py-2.5 px-2.5">${st.to}</td>
+            <td class="py-2.5 px-2.5 text-rose-300 font-bold">${st.pf}${st.tech ? ` (${st.tech}T)` : ''}</td>
+            <td class="py-2.5 px-3 text-xs sm:text-sm text-slate-300">${qBreakdown}</td>
           </tr>
         `;
       }).join('');
 
       document.getElementById('boxscore-tfoot').innerHTML = `
         <tr>
-          <td class="text-left py-2.5 px-3 font-sans">TEAM TOTALS</td>
-          <td class="py-2.5 px-2 text-emerald-400">${teamTot.pts}</td>
-          <td class="py-2.5 px-2">${teamTot.fgm}-${teamTot.fga}</td>
-          <td class="py-2.5 px-2">${teamTot.tpm}-${teamTot.tpa}</td>
-          <td class="py-2.5 px-2">${teamTot.ftm}-${teamTot.fta}</td>
-          <td class="py-2.5 px-2">${teamTot.reb}</td>
-          <td class="py-2.5 px-2">${teamTot.oreb}</td>
-          <td class="py-2.5 px-2">${teamTot.dreb}</td>
-          <td class="py-2.5 px-2">${teamTot.ast}</td>
-          <td class="py-2.5 px-2">${teamTot.stl}</td>
-          <td class="py-2.5 px-2">${teamTot.blk}</td>
-          <td class="py-2.5 px-2">${teamTot.to}</td>
-          <td class="py-2.5 px-2 text-rose-300">${teamTot.pf}${teamTot.tech ? ` (${teamTot.tech}T)` : ''}</td>
-          <td class="py-2.5 px-3">—</td>
+          <td class="text-left py-3 px-3 font-sans">TEAM TOTALS</td>
+          <td class="py-3 px-2.5 text-emerald-400">${teamTot.pts}</td>
+          <td class="py-3 px-2.5">${teamTot.fgm}-${teamTot.fga}</td>
+          <td class="py-3 px-2.5">${teamTot.tpm}-${teamTot.tpa}</td>
+          <td class="py-3 px-2.5">${teamTot.ftm}-${teamTot.fta}</td>
+          <td class="py-3 px-2.5">${teamTot.reb}</td>
+          <td class="py-3 px-2.5">${teamTot.oreb}</td>
+          <td class="py-3 px-2.5">${teamTot.dreb}</td>
+          <td class="py-3 px-2.5">${teamTot.ast}</td>
+          <td class="py-3 px-2.5">${teamTot.stl}</td>
+          <td class="py-3 px-2.5">${teamTot.blk}</td>
+          <td class="py-3 px-2.5">${teamTot.to}</td>
+          <td class="py-3 px-2.5 text-rose-300">${teamTot.pf}${teamTot.tech ? ` (${teamTot.tech}T)` : ''}</td>
+          <td class="py-3 px-3">—</td>
         </tr>
       `;
     }
@@ -2247,18 +2247,25 @@ if (data.type === "game_book") {
         let data = null;
         try { data = JSON.parse(text); } catch (e) {}
 
-        if (!data || !Array.isArray(data.rows)) {
-          showToast('Update & redeploy Code.gs as New Version to enable Pull', true);
+        const rawRows = Array.isArray(data) ? data : (data && Array.isArray(data.rows) ? data.rows : null);
+        if (!rawRows) {
+          if (text && text.includes('<!DOCTYPE html')) {
+            showToast('Google blocked access — check "Who has access: Anyone" & New Version', true);
+          } else if (data && data.status === 'ok' && !('rows' in data)) {
+            showToast('Old Code.gs is live — click Deploy → Manage deployments → Edit → New version', true);
+          } else {
+            showToast('Unexpected response from Sheet — check URL in Settings', true);
+          }
           return;
         }
-        if (data.rows.length === 0) {
+        if (rawRows.length === 0) {
           showToast('No games found in "Game Book" tab yet', true);
           return;
         }
 
         // Group rows by Date + Opponent
         const grouped = {};
-        data.rows.forEach(r => {
+        rawRows.forEach(r => {
           const dStr = String(r.date || '').trim().slice(0, 10) || getTodayISO();
           const opp = String(r.opponent || '').trim() || 'Opponent';
           const key = `${dStr}__${opp}`;
