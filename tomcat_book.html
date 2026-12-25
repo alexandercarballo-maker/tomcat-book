@@ -420,6 +420,69 @@
           </div>
         </div>
 
+        <div id="games-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Printable Official Scorebook Sheet (Visible Only When Printing / Saving PDF) -->
+  <div id="print-scorebook-sheet" class="hidden"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="px-4 py-2.5 rounded-full bg-slate-800 border border-slate-700 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
+      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-msg">Saved</span>
+    </div>
+  </div>
+
+  <!-- End-of-Game Digital Referee & Athletic Trainer Sign-Off Modal -->
+  <div id="signoff-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-[95vw] max-w-4xl p-5 space-y-4 shadow-2xl my-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white">End-of-Game Official Sign-Off</h3>
+          <p class="text-xs text-slate-400">Verify the final score and have the Referee &amp; Athletic Trainer sign directly on screen</p>
+        </div>
+        <button onclick="closeSignOffModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="signoff-score-banner" class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-4 py-3"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Official Scorer Name</label>
+          <input type="text" id="signoff-scorer-input" placeholder="Your Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Referee / Lead Official</label>
+          <input type="text" id="signoff-ref-name-input" placeholder="Referee Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Athletic Trainer Name</label>
+          <input type="text" id="signoff-trainer-name-input" placeholder="Athletic Trainer Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Referee Signature Pad -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Referee Signature</label>
+            <button type="button" onclick="clearSignaturePad('ref')" class="text-xs font-bold px-2 py-0.5 rounded bg-rose-950/70 text-rose-300 hover:bg-rose-900">Clear</button>
+          </div>
+          <div class="rounded-xl border-2 border-dashed border-slate-600 bg-white overflow-hidden relative shadow-inner">
+            <canvas id="ref-signature-canvas" class="w-full h-56 sm:h-64 block touch-none cursor-crosshair"></canvas>
+            <div class="pointer-events-none absolute bottom-3 left-4 right-4 border-b border-slate-400 flex justify-between text-[10px] font-mono text-slate-500">
+              <span>X ____________________________</span>
+              <span>REFEREE / OFFICIAL</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Athletic Trainer Signature Pad -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
@@ -434,6 +497,52 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div id="signoff-timestamp-note" class="hidden text-xs font-mono font-bold text-emerald-400"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button onclick="closeSignOffModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancel</button>
+        <button onclick="saveRefSignOff()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Save Sign-Off</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sheets Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Google Sheets Sync Setup</h3>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Paste the same Google Apps Script Web App URL you use for <strong>TomCat Hoops</strong>. Game box scores will automatically save to a <strong>"Game Book"</strong> tab in your Google Sheet!
+      </p>
+
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Google Apps Script Web App URL</label>
+        <input type="url" id="book-sheets-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-amber-400">Apps Script Handler (Add to your Script)</span>
+          <button onclick="copyBookAppsScript()" class="text-[11px] font-bold px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">Copy Snippet</button>
+        </div>
+        <pre id="book-script-snippet" class="text-[10px] font-mono text-slate-400 overflow-x-auto max-h-32 leading-normal select-all">// Inside doPost(e), if data.type === "game_book":
+if (data.type === "game_book") {
+  var bookSheet = ss.getSheetByName("Game Book") || ss.insertSheet("Game Book");
+  if (bookSheet.getLastRow() === 0) {
+    bookSheet.appendRow(["Timestamp","Team","Date","Opponent","Final Score","Jersey","Player","PTS","FGM","FGA","3PM","3PA","FTM","FTA","REB","OREB","DREB","AST","STL","BLK","TO","PF"]);
+  }
+  (data.rows || []).forEach(function(r) {
+    bookSheet.appendRow([r.timestamp, r.team, r.date, r.opponent, r.finalScore, r.jersey, r.player, r.pts, r.fgm, r.fga, r.tpm, r.tpa, r.ftm, r.fta, r.reb, r.oreb, r.dreb, r.ast, r.stl, r.blk, r.to, r.pf]);
+  });
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+}</pre>
       </div>
 
       <div id="book-settings-test-result" class="hidden text-xs rounded-xl px-3 py-2 border"></div>
