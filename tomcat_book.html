@@ -317,8 +317,9 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 <button onclick="openSignOffModal()" id="ref-signoff-btn" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-[11px] font-bold">Ref Sign-Off</button>
                 <button onclick="printOfficialScorebookPDF()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[11px] font-bold">Print / PDF Book</button>
-                <button onclick="copyBoxScoreText()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Copy Box Score</button>
                 <button onclick="syncGameToGoogleSheets()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">Push to Sheets</button>
+                <button onclick="pullGamesFromGoogleSheets()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold">Pull from Sheets</button>
+                <button onclick="copyBoxScoreText()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Copy Box Score</button>
               </div>
             </div>
             <div id="play-by-play-list" class="max-h-52 overflow-y-auto space-y-1.5 text-xs"></div>
@@ -413,72 +414,9 @@
             <h2 id="games-list-title" class="text-base font-extrabold text-white">Saved Games</h2>
             <p class="text-xs text-slate-400">Tap any game to open its scorebook or box score</p>
           </div>
-          <button onclick="createNewGameForActiveTeam()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">+ Start New Game</button>
-        </div>
-
-        <div id="games-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-      </section>
-    </div>
-
-  </main>
-
-  <!-- Printable Official Scorebook Sheet (Hidden on Screen, Visible on Print/PDF) -->
-  <div id="print-scorebook-sheet" class="hidden"></div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-    <div class="px-4 py-2.5 rounded-full bg-slate-800 border border-slate-700 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
-      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span id="toast-msg">Saved</span>
-    </div>
-  </div>
-
-  <!-- Official Referee & Scorer Digital Sign-Off Modal -->
-  <div id="signoff-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-[95vw] p-5 sm:p-6 space-y-4 shadow-2xl my-auto">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-black uppercase tracking-wider text-amber-400">NFHS / NYSPHSAA Official Verification</span>
-          <h3 class="text-base font-extrabold text-white">End-of-Game Referee &amp; Athletic Trainer Sign-Off</h3>
-        </div>
-        <button onclick="closeSignOffModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <!-- Final Score Verification Banner -->
-      <div id="signoff-score-banner" class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between"></div>
-
-      <!-- Scorer, Referee & Athletic Trainer Name Inputs -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Official Scorer Name</label>
-          <input type="text" id="signoff-scorer-input" placeholder="Scorer Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Referee / Lead Official Name</label>
-          <input type="text" id="signoff-ref-name-input" placeholder="Referee Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Athletic Trainer Name</label>
-          <input type="text" id="signoff-trainer-name-input" placeholder="Type Trainer Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-amber-500" />
-        </div>
-      </div>
-
-      <!-- Dual Finger / Apple Pencil Signature Pads -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Referee Signature Pad -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Referee Signature</label>
-            <button type="button" onclick="clearSignaturePad('ref')" class="text-xs font-bold px-2 py-0.5 rounded bg-rose-950/70 text-rose-300 hover:bg-rose-900">Clear</button>
-          </div>
-          <div class="rounded-xl border-2 border-dashed border-slate-600 bg-white overflow-hidden relative shadow-inner">
-            <canvas id="ref-signature-canvas" class="w-full h-56 sm:h-64 block touch-none cursor-crosshair"></canvas>
-            <div class="pointer-events-none absolute bottom-3 left-4 right-4 border-b border-slate-400 flex justify-between text-[10px] font-mono text-slate-500">
-              <span>X ____________________________</span>
-              <span>LEAD OFFICIAL</span>
-            </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="pullGamesFromGoogleSheets()" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">Pull from Sheets</button>
+            <button onclick="createNewGameForActiveTeam()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">+ Start New Game</button>
           </div>
         </div>
 
@@ -2177,6 +2115,152 @@ if (data.type === "game_book") {
           console.error(err2);
           showToast('Push failed — check Script URL in Settings', true);
         }
+      }
+    }
+
+    async function pullGamesFromGoogleSheets() {
+      const url = (bookSettings.sheetsUrl || DEFAULT_BOOK_SHEETS_URL || '').trim();
+      if (!url || !url.includes('/exec')) {
+        openSettingsModal();
+        showToast('Paste your Google Apps Script /exec URL first', true);
+        return;
+      }
+
+      showToast('Pulling games from Google Sheets...');
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        const text = await res.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (e) {}
+
+        if (!data || !Array.isArray(data.rows)) {
+          showToast('Update & redeploy Code.gs as New Version to enable Pull', true);
+          return;
+        }
+        if (data.rows.length === 0) {
+          showToast('No games found in "Game Book" tab yet', true);
+          return;
+        }
+
+        // Group rows by Date + Opponent
+        const grouped = {};
+        data.rows.forEach(r => {
+          const dStr = String(r.date || '').trim().slice(0, 10) || getTodayISO();
+          const opp = String(r.opponent || '').trim() || 'Opponent';
+          const key = `${dStr}__${opp}`;
+          if (!grouped[key]) {
+            grouped[key] = { date: dStr, opponent: opp, finalScore: String(r.finalScore || ''), players: [] };
+          }
+          grouped[key].players.push(r);
+        });
+
+        const teamData = getActiveTeamData();
+        let pulledCount = 0;
+
+        Object.values(grouped).forEach(gData => {
+          const events = [];
+          gData.players.forEach(r => {
+            const pName = String(r.player || '').trim();
+            const jersey = String(r.jersey || '').trim();
+            if (!pName) return;
+
+            let matched = teamData.roster.find(p => p.name.toLowerCase() === pName.toLowerCase());
+            if (!matched) {
+              matched = { id: 'pl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), number: jersey || '?', name: pName };
+              teamData.roster.push(matched);
+            }
+
+            const pushAct = (action, count, label) => {
+              const n = Math.max(0, Number(count || 0));
+              for (let i = 0; i < n; i++) {
+                events.push({
+                  id: 'ev_' + Math.random().toString(36).slice(2, 9),
+                  side: 'us',
+                  period: 'Q1',
+                  playerId: matched.id,
+                  jersey: matched.number,
+                  action,
+                  label: `#${matched.number} ${matched.name} — ${label}`
+                });
+              }
+            };
+
+            const tpm = Number(r.tpm || 0);
+            const tpa = Number(r.tpa || 0);
+            const fgm = Number(r.fgm || 0);
+            const fga = Number(r.fga || 0);
+            const ftm = Number(r.ftm || 0);
+            const fta = Number(r.fta || 0);
+            const twoPM = Math.max(0, fgm - tpm);
+            const twoPA = Math.max(0, (fga - tpa) - twoPM);
+            const threePA = Math.max(0, tpa - tpm);
+            const ftMiss = Math.max(0, fta - ftm);
+
+            pushAct('2PM', twoPM, '+2 PT Make');
+            pushAct('2PA', twoPA, '2PT Miss');
+            pushAct('3PM', tpm, '+3 PT Make');
+            pushAct('3PA', threePA, '3PT Miss');
+            pushAct('FTM', ftm, '+1 FT Make');
+            pushAct('FTA', ftMiss, 'FT Miss');
+            pushAct('OREB', r.oreb, 'Offensive Rebound');
+            pushAct('DREB', r.dreb, 'Defensive Rebound');
+            pushAct('AST', r.ast, 'Assist');
+            pushAct('STL', r.stl, 'Steal');
+            pushAct('BLK', r.blk, 'Block');
+            pushAct('TO', r.to, 'Turnover');
+            pushAct('PF', r.pf, 'Personal Foul');
+          });
+
+          // Parse opponent score from finalScore ("our-opp") if available
+          const scoreParts = gData.finalScore.split('-').map(x => parseInt(x.trim(), 10));
+          if (scoreParts.length === 2 && !isNaN(scoreParts[1]) && scoreParts[1] > 0) {
+            events.push({
+              id: 'ev_opp_' + Math.random().toString(36).slice(2, 9),
+              side: 'opp',
+              period: 'Q1',
+              playerId: 'opp_1',
+              jersey: '?',
+              action: '2PM',
+              label: `[${gData.opponent}] Final Score Adjustment`
+            });
+            // Adjust exact opponent total cleanly by adding remainder
+            let rem = scoreParts[1] - 2;
+            while (rem >= 3) {
+              events.push({ id: 'ev_o_' + Math.random().toString(36).slice(2, 9), side: 'opp', period: 'Q1', playerId: 'opp_1', jersey: '?', action: '3PM', label: `[${gData.opponent}] +3 PT` });
+              rem -= 3;
+            }
+            while (rem >= 2) {
+              events.push({ id: 'ev_o_' + Math.random().toString(36).slice(2, 9), side: 'opp', period: 'Q1', playerId: 'opp_1', jersey: '?', action: '2PM', label: `[${gData.opponent}] +2 PT` });
+              rem -= 2;
+            }
+            while (rem === 1) {
+              events.push({ id: 'ev_o_' + Math.random().toString(36).slice(2, 9), side: 'opp', period: 'Q1', playerId: 'opp_1', jersey: '?', action: 'FTM', label: `[${gData.opponent}] +1 FT` });
+              rem -= 1;
+            }
+          }
+
+          let existing = teamData.games.find(g => (g.date || '').slice(0, 10) === gData.date && (g.opponent || '').trim().toLowerCase() === gData.opponent.toLowerCase());
+          if (!existing) {
+            existing = createEmptyGame('ardsley_jv', teamData.roster[0]?.id || '');
+            existing.date = gData.date;
+            existing.opponent = gData.opponent;
+            teamData.games.unshift(existing);
+          }
+          existing.events = events;
+          pulledCount++;
+        });
+
+        saveBookState();
+        renderAll();
+        showToast(`Pulled ${pulledCount} game(s) from Google Sheets!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Pull failed — redeploy Code.gs with "Anyone" access', true);
       }
     }
 
